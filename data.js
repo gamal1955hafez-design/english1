@@ -274,4 +274,4 @@ const UNITTEST = {
     { type: "missing", prompt: "اكتب الحرف الناقص", art: "play", word: "play", idx: 1 },
     { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "What's your name?" }
   ]
-};
+}; 

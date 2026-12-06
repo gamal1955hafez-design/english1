@@ -40,8 +40,11 @@ const UNITS = [
     en: "On the Farm", ar: "في المزرعة",
     lessons: ["u5l1", "u5l2", "u5l3", "u5l4"]
   },
-  { n: 6, ready: false, color: "blue", icon: "insect",
-    en: "Animals Around Me", ar: "الحيوانات من حولي" }
+  {
+    n: 6, ready: true, color: "blue", icon: "jungle",
+    en: "Animals Around Me", ar: "الحيوانات من حولي",
+    lessons: ["u6l1", "u6l2", "u6l3", "u6l4"]
+  }
 ];
 
 /* ---------- Lessons ---------- */
@@ -1242,6 +1245,253 @@ const LESSONS = {
       { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The cow gives us milk." }
     ]
   },
+
+  /* ======================= UNIT 6 · LESSON 1 ======================= */
+  u6l1: {
+    id: "u6l1", unit: 6, n: 1, kind: "talk", color: "blue",
+    en: "Welcome to the Jungle", ar: "مرحبًا بالغابة", icon: "jungle",
+    goals: [
+      "أسمّي حيوانات الغابة بالإنجليزية.",
+      "أعدّ وأصف: I can see 2 lions. · A tiger has 4 legs.",
+      "أعرف معاني: jungle · lion · tiger · monkey · elephant · giraffe · snake"
+    ],
+    dialog: [
+      { who: "Omar", en: "Look! What's this?", ar: "انظر! ما هذا؟" },
+      { who: "Leila", en: "It's a lion!", ar: "إنه أسد!" },
+      { who: "Omar", en: "How many lions can you see?", ar: "كم أسدًا ترين؟" },
+      { who: "Leila", en: "I can see 2 lions!", ar: "أرى أسدين!" },
+      { who: "Omar", en: "How many legs does a tiger have?", ar: "كم ساقًا للنمر؟" },
+      { who: "Leila", en: "A tiger has 4 legs.", ar: "للنمر أربع أرجل." },
+      { who: "Omar", en: "Where is the monkey?", ar: "أين القرد؟" },
+      { who: "Leila", en: "The monkey is in the tree!", ar: "القرد في الشجرة!" },
+      { who: "Omar", en: "I see an elephant and a giraffe too!", ar: "أرى فيلًا وزرافة أيضًا!" },
+      { who: "Leila", en: "And look! There is a snake on the ground!", ar: "وانظر! هناك ثعبان على الأرض!" },
+      { who: "Both", en: "We love the jungle!", ar: "نحب الغابة!" }
+    ],
+    vocab: [
+      { w: "jungle", syl: ["jun", "gle"], ar: "غابة", art: "jungle" },
+      { w: "lion", syl: ["li", "on"], ar: "أسد", art: "lion" },
+      { w: "tiger", syl: ["ti", "ger"], ar: "نمر", art: "tiger" },
+      { w: "monkey", syl: ["mon", "key"], ar: "قرد", art: "monkey" },
+      { w: "elephant", syl: ["el", "e", "phant"], ar: "فيل", art: "elephant" },
+      { w: "giraffe", syl: ["gi", "raffe"], ar: "زرافة", art: "giraffe" },
+      { w: "snake", syl: ["snake"], ar: "ثعبان", art: "snake" }
+    ],
+    phrases: [
+      { en: "I can see 2 lions.", ar: "أرى أسدين." },
+      { en: "A tiger has 4 legs.", ar: "للنمر أربع أرجل." },
+      { en: "The monkey is in the tree.", ar: "القرد في الشجرة." }
+    ],
+    video: [
+      { art: "jungle", cap: "Welcome to the jungle!", ar: "مرحبًا بالغابة!",
+        say: [{ t: "Welcome to the jungle!", lang: "en", rate: .85 }, { t: "مرحبا بالغابة", lang: "ar" }], hold: 4800 },
+      { art: "lion", cap: "This is a lion.", ar: "هذا أسد.",
+        say: [{ t: "This is a lion.", lang: "en", rate: .85 }, { t: "هذا أسد", lang: "ar" }], hold: 4600 },
+      { art: "lion", cap: "I can see 2 lions.", ar: "أرى أسدين.",
+        say: [{ t: "I can see two lions.", lang: "en", rate: .85 }, { t: "أرى أسدين", lang: "ar" }], hold: 4800 },
+      { art: "tiger", cap: "A tiger has 4 legs.", ar: "للنمر أربع أرجل.",
+        say: [{ t: "A tiger has four legs.", lang: "en", rate: .85 }, { t: "للنمر أربع أرجل", lang: "ar" }], hold: 5000 },
+      { art: "monkey", cap: "Where is the monkey?", ar: "أين القرد؟",
+        say: [{ t: "Where is the monkey?", lang: "en", rate: .85 }, { t: "أين القرد", lang: "ar" }], hold: 4800 },
+      { art: "tree", cap: "The monkey is in the tree.", ar: "القرد في الشجرة.",
+        say: [{ t: "The monkey is in the tree.", lang: "en", rate: .85 }, { t: "القرد في الشجرة", lang: "ar" }], hold: 5000 },
+      { art: "elephant", cap: "I see an elephant and a giraffe.", ar: "أرى فيلًا وزرافة.",
+        say: [{ t: "I see an elephant and a giraffe.", lang: "en", rate: .85 }, { t: "أرى فيلا وزرافة", lang: "ar" }], hold: 5400 },
+      { art: "snake", cap: "A snake is on the ground!", ar: "ثعبان على الأرض!",
+        say: [{ t: "A snake is on the ground!", lang: "en", rate: .85 }, { t: "ثعبان على الأرض", lang: "ar" }], hold: 4800 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "lion", say: "lion", options: ["lion", "monkey"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "monkey", say: "monkey", options: ["tiger", "monkey"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "giraffe", label: "giraffe", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "snake", label: "monkey", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "lion", w: "lion" }, { art: "tiger", w: "tiger" }, { art: "giraffe", w: "giraffe" } ] },
+      { type: "word", prompt: "اختر الكلمة", art: "elephant", options: ["elephant", "snake"], ans: 0 },
+      { type: "count", prompt: "عُدّ القردة واختر الرقم", art: "monkey", n: 3 },
+      { type: "reply", say: "How many legs does a tiger have?", prompt: "اسمع السؤال واختر الإجابة", options: ["A tiger has 4 legs.", "A tiger has 2 legs.", "Goodbye!"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The monkey is in the tree." }
+    ]
+  },
+
+  /* ======================= UNIT 6 · LESSON 2 ======================= */
+  u6l2: {
+    id: "u6l2", unit: 6, n: 2, kind: "phonics", color: "mint",
+    en: "Phonics · Bb & Ll", ar: "الصوتيات · حرفا Bb و Ll", icon: "letterB",
+    goals: [
+      "أسمع صوت Bb في أول الكلمة.",
+      "أسمع صوت Ll في أول الكلمة.",
+      "أقرأ: ball · bird · banana · bike · lamp · lemon · leaf · lunch"
+    ],
+    vocab: [
+      { w: "ball", syl: ["ball"], ar: "كرة", art: "ball" },
+      { w: "bird", syl: ["bird"], ar: "عصفور", art: "bird" },
+      { w: "banana", syl: ["ba", "na", "na"], ar: "موزة", art: "banana" },
+      { w: "bike", syl: ["bike"], ar: "دراجة", art: "bike" },
+      { w: "lamp", syl: ["lamp"], ar: "مصباح", art: "lamp" },
+      { w: "lemon", syl: ["le", "mon"], ar: "ليمون", art: "lemon" },
+      { w: "leaf", syl: ["leaf"], ar: "ورقة شجر", art: "leaf" },
+      { w: "lunch", syl: ["lunch"], ar: "غداء", art: "lunch" }
+    ],
+    phrases: [
+      { en: "Ball starts with Bb.", ar: "كلمة ball تبدأ بحرف Bb." },
+      { en: "Lamp starts with Ll.", ar: "كلمة lamp تبدأ بحرف Ll." },
+      { en: "The boy has a ball.", ar: "الولد عنده كرة." }
+    ],
+    video: [
+      { art: "letterB", cap: "This is letter Bb.", ar: "هذا حرف Bb.",
+        say: [{ t: "This is letter B.", lang: "en", rate: .8 }, { t: "هذا حرف B", lang: "ar" }], hold: 4400 },
+      { art: "ball", cap: "Ball starts with Bb.", ar: "كرة تبدأ بحرف Bb.",
+        say: [{ t: "Ball starts with B.", lang: "en", rate: .85 }, { t: "كرة تبدأ بحرف B", lang: "ar" }], hold: 4800 },
+      { art: "banana", cap: "Banana starts with Bb.", ar: "موزة تبدأ بحرف Bb.",
+        say: [{ t: "Banana starts with B.", lang: "en", rate: .85 }, { t: "موزة تبدأ بحرف B", lang: "ar" }], hold: 5000 },
+      { art: "bike", cap: "Bike starts with Bb.", ar: "دراجة تبدأ بحرف Bb.",
+        say: [{ t: "Bike starts with B.", lang: "en", rate: .85 }, { t: "دراجة تبدأ بحرف B", lang: "ar" }], hold: 4800 },
+      { art: "letterL", cap: "This is letter Ll.", ar: "هذا حرف Ll.",
+        say: [{ t: "This is letter L.", lang: "en", rate: .8 }, { t: "هذا حرف L", lang: "ar" }], hold: 4400 },
+      { art: "lamp", cap: "Lamp starts with Ll.", ar: "مصباح يبدأ بحرف Ll.",
+        say: [{ t: "Lamp starts with L.", lang: "en", rate: .85 }, { t: "مصباح يبدأ بحرف L", lang: "ar" }], hold: 4800 },
+      { art: "lemon", cap: "Lemon starts with Ll.", ar: "ليمون يبدأ بحرف Ll.",
+        say: [{ t: "Lemon starts with L.", lang: "en", rate: .85 }, { t: "ليمون يبدأ بحرف L", lang: "ar" }], hold: 4800 },
+      { art: "leaf", cap: "Leaf starts with Ll.", ar: "ورقة الشجر تبدأ بحرف Ll.",
+        say: [{ t: "Leaf starts with L.", lang: "en", rate: .85 }, { t: "ورقة الشجر تبدأ بحرف L", lang: "ar" }], hold: 5000 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "ball", say: "ball", options: ["ball", "lamp"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "lamp", say: "lamp", options: ["lemon", "lamp"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "bird", label: "bird", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "lemon", label: "lamp", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "ball", w: "ball" }, { art: "bike", w: "bike" }, { art: "leaf", w: "leaf" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "banana", word: "banana", idx: 0 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "lunch", word: "lunch", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Bb؟", options: ["bird", "leaf"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The boy has a ball." }
+    ]
+  },
+
+  /* ======================= UNIT 6 · LESSON 3 ======================= */
+  u6l3: {
+    id: "u6l3", unit: 6, n: 3, kind: "talk", color: "sun",
+    en: "My Pets", ar: "حيواناتي الأليفة", icon: "dog",
+    goals: [
+      "أسأل: Where is the dog?",
+      "أجيب بـ in · on · under.",
+      "أعرف معاني: dog · cat · bird · turtle · cage · couch"
+    ],
+    dialog: [
+      { who: "Ali", en: "Look! The cat is on my leg!", ar: "انظر! القطة على ساقي!" },
+      { who: "Hana", en: "Where is the dog?", ar: "أين الكلب؟" },
+      { who: "Ali", en: "The dog is on the couch.", ar: "الكلب على الأريكة." },
+      { who: "Hana", en: "What about the bird?", ar: "وماذا عن العصفور؟" },
+      { who: "Ali", en: "The bird is in the cage.", ar: "العصفور في القفص." },
+      { who: "Hana", en: "And the turtle?", ar: "والسلحفاة؟" },
+      { who: "Ali", en: "Hmm… The turtle is under the table!", ar: "همم… السلحفاة تحت الطاولة!" },
+      { who: "Hana", en: "I love pets!", ar: "أحب الحيوانات الأليفة!" },
+      { who: "Ali", en: "Me too!", ar: "وأنا أيضًا!" }
+    ],
+    vocab: [
+      { w: "dog", syl: ["dog"], ar: "كلب", art: "dog" },
+      { w: "cat", syl: ["cat"], ar: "قطة", art: "cat" },
+      { w: "bird", syl: ["bird"], ar: "عصفور", art: "bird" },
+      { w: "turtle", syl: ["tur", "tle"], ar: "سلحفاة", art: "turtle" },
+      { w: "cage", syl: ["cage"], ar: "قفص", art: "cage" },
+      { w: "couch", syl: ["couch"], ar: "أريكة", art: "couch" }
+    ],
+    phrases: [
+      { en: "Where is the dog?", ar: "أين الكلب؟" },
+      { en: "The dog is on the couch.", ar: "الكلب على الأريكة." },
+      { en: "The cat is under the chair.", ar: "القطة تحت الكرسي." },
+      { en: "The bird is in the cage.", ar: "العصفور في القفص." }
+    ],
+    video: [
+      { art: "dog", cap: "This is my dog.", ar: "هذا كلبي.",
+        say: [{ t: "This is my dog.", lang: "en", rate: .85 }, { t: "هذا كلبي", lang: "ar" }], hold: 4400 },
+      { art: "couch", cap: "The dog is on the couch.", ar: "الكلب على الأريكة.",
+        say: [{ t: "The dog is on the couch.", lang: "en", rate: .85 }, { t: "الكلب على الأريكة", lang: "ar" }], hold: 5000 },
+      { art: "prepOn", cap: "The cat is on the box.", ar: "القطة على الصندوق.",
+        say: [{ t: "The cat is on the box.", lang: "en", rate: .85 }, { t: "القطة على الصندوق", lang: "ar" }], hold: 4800 },
+      { art: "prepIn", cap: "The cat is in the box.", ar: "القطة في الصندوق.",
+        say: [{ t: "The cat is in the box.", lang: "en", rate: .85 }, { t: "القطة في الصندوق", lang: "ar" }], hold: 4800 },
+      { art: "prepUnder", cap: "The cat is under the table.", ar: "القطة تحت الطاولة.",
+        say: [{ t: "The cat is under the table.", lang: "en", rate: .85 }, { t: "القطة تحت الطاولة", lang: "ar" }], hold: 5000 },
+      { art: "cage", cap: "The bird is in the cage.", ar: "العصفور في القفص.",
+        say: [{ t: "The bird is in the cage.", lang: "en", rate: .85 }, { t: "العصفور في القفص", lang: "ar" }], hold: 5000 },
+      { art: "turtle", cap: "The turtle is under the table!", ar: "السلحفاة تحت الطاولة!",
+        say: [{ t: "The turtle is under the table!", lang: "en", rate: .85 }, { t: "السلحفاة تحت الطاولة", lang: "ar" }], hold: 5200 },
+      { art: "cat", cap: "I love pets!", ar: "أحب الحيوانات الأليفة!",
+        say: [{ t: "I love pets!", lang: "en", rate: .85 }, { t: "أحب الحيوانات الأليفة", lang: "ar" }], hold: 4400 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "dog", say: "dog", options: ["dog", "cat"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "turtle", say: "turtle", options: ["bird", "turtle"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "cage", label: "cage", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "couch", label: "cat", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "dog", w: "dog" }, { art: "cat", w: "cat" }, { art: "turtle", w: "turtle" } ] },
+      { type: "word", prompt: "أين القطة؟ اختر الكلمة", art: "prepOn", options: ["on", "under"], ans: 0 },
+      { type: "word", prompt: "أين القطة؟ اختر الكلمة", art: "prepIn", options: ["in", "on"], ans: 0 },
+      { type: "reply", say: "Where is the bird?", prompt: "اسمع السؤال واختر الإجابة", options: ["The bird is in the cage.", "The dog is on the couch.", "Goodbye!"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The dog is on the couch." }
+    ]
+  },
+
+  /* ======================= UNIT 6 · LESSON 4 ======================= */
+  u6l4: {
+    id: "u6l4", unit: 6, n: 4, kind: "phonics", color: "coral",
+    en: "Phonics · Uu & Jj", ar: "الصوتيات · حرفا Uu و Jj", icon: "letterU",
+    goals: [
+      "أسمع صوت Uu في أول الكلمة.",
+      "أسمع صوت Jj في أول الكلمة.",
+      "أقرأ: up · unlock · umbrella · under · jam · jacket · jar · jellyfish"
+    ],
+    vocab: [
+      { w: "up", syl: ["up"], ar: "أعلى", art: "up" },
+      { w: "unlock", syl: ["un", "lock"], ar: "يفتح", art: "unlock" },
+      { w: "umbrella", syl: ["um", "brel", "la"], ar: "مظلة", art: "umbrella" },
+      { w: "jam", syl: ["jam"], ar: "مربى", art: "jam" },
+      { w: "jacket", syl: ["jack", "et"], ar: "جاكيت", art: "jacket" },
+      { w: "jar", syl: ["jar"], ar: "برطمان", art: "jar" },
+      { w: "jellyfish", syl: ["jel", "ly", "fish"], ar: "قنديل بحر", art: "jellyfish" },
+      { w: "jeans", syl: ["jeans"], ar: "بنطال جينز", art: "jeans" }
+    ],
+    phrases: [
+      { en: "Up starts with Uu.", ar: "كلمة up تبدأ بحرف Uu." },
+      { en: "Jam starts with Jj.", ar: "كلمة jam تبدأ بحرف Jj." },
+      { en: "The jam is in the jar.", ar: "المربى في البرطمان." }
+    ],
+    video: [
+      { art: "letterU", cap: "This is letter Uu.", ar: "هذا حرف Uu.",
+        say: [{ t: "This is letter U.", lang: "en", rate: .8 }, { t: "هذا حرف U", lang: "ar" }], hold: 4400 },
+      { art: "up", cap: "Up starts with Uu.", ar: "أعلى تبدأ بحرف Uu.",
+        say: [{ t: "Up starts with U.", lang: "en", rate: .85 }, { t: "أعلى تبدأ بحرف U", lang: "ar" }], hold: 4600 },
+      { art: "unlock", cap: "Unlock starts with Uu.", ar: "يفتح تبدأ بحرف Uu.",
+        say: [{ t: "Unlock starts with U.", lang: "en", rate: .85 }, { t: "يفتح تبدأ بحرف U", lang: "ar" }], hold: 5000 },
+      { art: "umbrella", cap: "Umbrella starts with Uu.", ar: "مظلة تبدأ بحرف Uu.",
+        say: [{ t: "Umbrella starts with U.", lang: "en", rate: .85 }, { t: "مظلة تبدأ بحرف U", lang: "ar" }], hold: 5200 },
+      { art: "letterJ", cap: "This is letter Jj.", ar: "هذا حرف Jj.",
+        say: [{ t: "This is letter J.", lang: "en", rate: .8 }, { t: "هذا حرف J", lang: "ar" }], hold: 4400 },
+      { art: "jam", cap: "Jam starts with Jj.", ar: "مربى تبدأ بحرف Jj.",
+        say: [{ t: "Jam starts with J.", lang: "en", rate: .85 }, { t: "مربى تبدأ بحرف J", lang: "ar" }], hold: 4800 },
+      { art: "jacket", cap: "Jacket starts with Jj.", ar: "جاكيت تبدأ بحرف Jj.",
+        say: [{ t: "Jacket starts with J.", lang: "en", rate: .85 }, { t: "جاكيت تبدأ بحرف J", lang: "ar" }], hold: 5000 },
+      { art: "jar", cap: "The jam is in the jar.", ar: "المربى في البرطمان.",
+        say: [{ t: "The jam is in the jar.", lang: "en", rate: .85 }, { t: "المربى في البرطمان", lang: "ar" }], hold: 5000 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "umbrella", say: "umbrella", options: ["umbrella", "jam"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "jar", say: "jar", options: ["jacket", "jar"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "unlock", label: "unlock", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "jellyfish", label: "jam", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "umbrella", w: "umbrella" }, { art: "jam", w: "jam" }, { art: "jar", w: "jar" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "jacket", word: "jacket", idx: 0 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "jeans", word: "jeans", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Jj؟", options: ["jam", "up"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The jam is in the jar." }
+    ]
+  },
+
 };
 
 
@@ -1366,4 +1616,30 @@ const UNITTESTS = {
       { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The cow gives us milk." }
     ]
   },
+
+  /* ---------- Unit 6 test (the guide's Sample Test 6, rebuilt) ---------- */
+  6: {
+    id: "u6test", unit: 6, n: 5, isTest: true,
+    en: "Unit 6 Test", ar: "اختبار الوحدة السادسة",
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "bird", say: "bird", options: ["bike", "bird"], ans: 1 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "up", say: "up", options: ["unlock", "up"], ans: 1 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "lamp", say: "lamp", options: ["lemon", "lamp"], ans: 1 },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "giraffe", w: "giraffe" }, { art: "lemon", w: "lemon" }, { art: "lion", w: "lion" } ] },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "boy", label: "boy", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "leaf", label: "lion", ans: false },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "cage", label: "cage", ans: true },
+      { type: "count", prompt: "عُدّ السلاحف واختر الرقم", art: "turtle", n: 6 },
+      { type: "count", prompt: "عُدّ الكرات واختر الرقم", art: "ball", n: 6 },
+      { type: "count", prompt: "عُدّ القطط واختر الرقم", art: "cat", n: 10 },
+      { type: "count", prompt: "عُدّ العصافير واختر الرقم", art: "bird", n: 7 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "umbrella", word: "umbrella", idx: 0 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "jellyfish", word: "jellyfish", idx: 4 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "banana", word: "banana", idx: 0 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "tiger", word: "tiger", idx: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "Where is the monkey?" }
+    ]
+  },
+
 };

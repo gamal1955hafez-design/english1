@@ -170,6 +170,7 @@ function footer() {
     <div class="name">${esc(APP.author)}</div>
     <div class="sub">${esc(APP.ar)} · ${esc(APP.term)}</div>
     <a class="tel" href="tel:${esc(APP.phone)}" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#3573BE;text-decoration:none">للتواصل: ${esc(APP.phone)}</a>
+    ${Codes.has() ? `<div style="margin-top:4px"><button id="resetCode" style="background:none;border:0;padding:2px 6px;font-size:10.5px;font-weight:700;color:#B7AFC7;text-decoration:underline;cursor:pointer">تغيير الكود</button></div>` : ""}
   </div>`;
 }
 
@@ -180,6 +181,133 @@ function topbar(back, crumb, sub) {
     <div class="spacer"></div>
     <button class="icon-btn" data-go="#/" aria-label="الرئيسية">${IC.home}</button>
   </div>`;
+}
+
+
+/* ------------------------------------------------------------
+   Access codes: the test screens open only after a valid code.
+   Only hashes are stored here; the plain codes are with the teacher.
+   ------------------------------------------------------------ */
+const rr = (x, n) => (x >>> n) | (x << (32 - n));
+
+function sha256hex(str) {
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const bytes = [];
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    if (c < 0x80) bytes.push(c);
+    else if (c < 0x800) { bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+    else { bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+  }
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  const hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+  bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const w = new Array(64);
+  for (let i = 0; i < bytes.length; i += 64) {
+    for (let j = 0; j < 16; j++) {
+      w[j] = (bytes[i + j * 4] << 24) | (bytes[i + j * 4 + 1] << 16) | (bytes[i + j * 4 + 2] << 8) | bytes[i + j * 4 + 3];
+    }
+    for (let j = 16; j < 64; j++) {
+      const x = w[j - 15], y = w[j - 2];
+      const s0 = rr(x, 7) ^ rr(x, 18) ^ (x >>> 3);
+      const s1 = rr(y, 17) ^ rr(y, 19) ^ (y >>> 10);
+      w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let j = 0; j < 64; j++) {
+      const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[j] + w[j]) | 0;
+      const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+      const mj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + mj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+
+const Codes = {
+  KEY: "eng1.student.v1",
+  get() { try { return JSON.parse(localStorage.getItem(this.KEY) || "null"); } catch (e) { return null; } },
+  has() { const v = this.get(); return !!(v && v.code); },
+  set(code, n) { try { localStorage.setItem(this.KEY, JSON.stringify({ code: code, n: n, at: Date.now() })); } catch (e) {} },
+  clear() { try { localStorage.removeItem(this.KEY); } catch (e) {} },
+  verify(input) {
+    const c = String(input || "").toUpperCase().replace(/[^A-Z]/g, "");
+    if (c.length < 4) return -1;
+    const h = sha256hex(CODE_SALT + c).slice(0, 16);
+    let from = 0, at = -1;
+    while ((at = CODE_HASHES.indexOf(h, from)) !== -1) {
+      if (at % 16 === 0) return at / 16 + 1;
+      from = at + 1;
+    }
+    return -1;
+  }
+};
+
+function viewGate() {
+  return `<div class="screen">
+    ${topbar("#/", "الدخول للاختبار", "Access code")}
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:18px 12px 6px">
+      <div style="width:100%;max-width:380px;background:#fff;border:3px solid #2E2745;border-radius:26px;padding:22px 18px 20px;text-align:center;box-shadow:0 8px 0 rgba(46,39,69,.10)">
+        <div style="width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:#FFF3D6;border:2.6px solid #2E2745;display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2E2745" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/>
+          </svg>
+        </div>
+        <h2 style="font-size:19px;margin:0 0 6px;color:#2E2745">اكتب كود الاختبار</h2>
+        <p style="font-size:13.5px;color:#7A7290;margin:0 0 14px;line-height:1.5">الكود مع المدرّس. تكتبه مرة واحدة فقط، وبعدها لن تحتاجه.</p>
+        <input id="codeIn" inputmode="latin" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="6"
+          style="width:100%;box-sizing:border-box;text-align:center;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:26px;font-weight:800;letter-spacing:6px;text-transform:uppercase;direction:ltr;padding:12px 10px;border:3px solid #2E2745;border-radius:16px;background:#FFFDF7;color:#2E2745;outline:none"
+          placeholder="ABCXYZ">
+        <div id="codeErr" style="min-height:20px;font-size:13px;font-weight:800;color:#E8524B;margin-top:8px"></div>
+        <button id="codeGo" style="width:100%;padding:14px;border:3px solid #2E2745;border-radius:16px;background:#FFC53D;color:#2E2745;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:18px;font-weight:800;box-shadow:0 5px 0 rgba(46,39,69,.18);cursor:pointer">دخول</button>
+      </div>
+    </div>
+    ${footer()}
+  </div>`;
+}
+
+function initGate() {
+  const inp = document.getElementById("codeIn");
+  const err = document.getElementById("codeErr");
+  const go = document.getElementById("codeGo");
+  if (!inp || !go) return;
+  const tryGo = () => {
+    const n = Codes.verify(inp.value);
+    if (n > 0) {
+      Codes.set(inp.value.toUpperCase().replace(/[^A-Z]/g, ""), n);
+      render();
+    } else {
+      err.textContent = "الكود غير صحيح. راجع الكود مع المدرّس.";
+      inp.style.borderColor = "#E8524B";
+      inp.select && inp.select();
+    }
+  };
+  inp.addEventListener("input", () => {
+    inp.value = inp.value.toUpperCase().replace(/[^A-Za-z]/g, "");
+    err.textContent = "";
+    inp.style.borderColor = "#2E2745";
+  });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") tryGo(); });
+  go.addEventListener("click", tryGo);
+  setTimeout(() => inp.focus(), 120);
 }
 
 /* ------------------------------------------------------------
@@ -208,7 +336,7 @@ function viewHome() {
         <div style="display:block"><div class="credit-line" style="margin-top:10px;display:inline-flex;align-items:center;gap:9px;max-width:94%;background:#FFF3D6;border:2.4px solid #2E2745;border-radius:20px;padding:6px 12px 6px 6px;box-shadow:0 3px 0 rgba(46,39,69,.10)">
           <img src="${AUTHOR_PHOTO}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2.2px solid #2E2745;flex:0 0 auto;display:block">
           <div style="text-align:right;line-height:1.35">
-            <div style="font-weight:800;font-size:13.5px;color:#2E2745">${esc(APP.credit || APP.author)}</div>
+            <div dir="ltr" style="font-weight:800;font-size:13.5px;color:#2E2745;text-align:left">${esc(APP.credit || APP.author)}</div>
             <a href="tel:${esc(APP.phone)}" style="display:inline-block;margin-top:2px;font-size:12px;font-weight:800;color:#3573BE;text-decoration:none">للتواصل: ${esc(APP.phone)}</a>
           </div>
         </div></div>
@@ -245,10 +373,10 @@ function viewUnit(n) {
     </div>
     <div class="section-title"><span class="dot"></span> دروس الوحدة</div>
     <div class="lessons">${lessons}
-      ${u.n === 1 ? `<button class="lesson-card test" data-go="#/test/1">
+      ${UNITTESTS[u.n] ? `<button class="lesson-card test" data-go="#/test/${u.n}">
         <div class="thumb">${ART.board}</div>
         <div class="txt"><div class="kicker">اختبار الوحدة</div>
-          <div class="name">Unit 1 Test<small>أسئلة على الوحدة كلها</small></div></div>
+          <div class="name">${esc(UNITTESTS[u.n].en)}<small>أسئلة على الوحدة كلها</small></div></div>
         <div class="go">›</div></button>` : ""}
     </div>
     ${footer()}
@@ -374,12 +502,12 @@ function viewQuizShell(L) {
   return `<div id="quizRoot"></div>`;
 }
 
-function viewTest() {
+function viewTest(T) {
   return `<div class="screen">
-    ${topbar("#/unit/1", "اختبار الوحدة 1", "Unit 1 Test")}
+    ${topbar("#/unit/" + T.unit, "اختبار الوحدة " + T.unit, T.en)}
     <div class="unit-head">
       <div class="badge">${ART.board}</div>
-      <div><h2>Unit 1 Test</h2><p>اختبار على الوحدة الأولى كلها</p></div>
+      <div><h2>${esc(T.en)}</h2><p>${esc(T.ar)}</p></div>
     </div>
     <div id="quizRoot"></div>
     ${footer()}
@@ -901,9 +1029,21 @@ function render() {
   const app = el("app");
   Player.stop();
 
+  const needsCode = (r.view === "test") || (r.view === "lesson" && r.tab === "quiz");
+  if (needsCode && !Codes.has()) {
+    app.innerHTML = viewGate();
+    initGate();
+    return;
+  }
+
   if (r.view === "home") { app.innerHTML = viewHome(); }
   else if (r.view === "unit") { app.innerHTML = viewUnit(r.n); }
-  else if (r.view === "test") { app.innerHTML = viewTest(); Quiz.init(UNITTEST); }
+  else if (r.view === "test") {
+    const T = UNITTESTS[r.n];
+    if (!T) { location.hash = "#/"; return; }
+    app.innerHTML = viewTest(T);
+    Quiz.init(T);
+  }
   else if (r.view === "lesson") {
     const L = LESSONS[r.id];
     if (!L) { location.hash = "#/"; return; }
@@ -927,6 +1067,8 @@ function render() {
    Events (one delegated listener)
    ------------------------------------------------------------ */
 document.addEventListener("click", e => {
+  const rc = e.target.closest && e.target.closest("#resetCode");
+  if (rc) { Codes.clear(); location.hash = "#/"; render(); return; }
   Speech.unlock();
   Sfx.pop && null;
 

@@ -204,13 +204,13 @@ function viewHome() {
         <h1>${esc(APP.en)}</h1>
         <p class="ar">${esc(APP.ar)}</p>
         <span class="term">${esc(APP.term)}</span>
-        <div class="credit-line" style="margin-top:10px;display:inline-flex;align-items:center;gap:9px;max-width:94%;background:#FFF3D6;border:2.4px solid #2E2745;border-radius:20px;padding:6px 12px 6px 6px;box-shadow:0 3px 0 rgba(46,39,69,.10)">
+        <div style="display:block"><div class="credit-line" style="margin-top:10px;display:inline-flex;align-items:center;gap:9px;max-width:94%;background:#FFF3D6;border:2.4px solid #2E2745;border-radius:20px;padding:6px 12px 6px 6px;box-shadow:0 3px 0 rgba(46,39,69,.10)">
           <img src="${AUTHOR_PHOTO}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2.2px solid #2E2745;flex:0 0 auto;display:block">
           <div style="text-align:right;line-height:1.35">
             <div style="font-weight:800;font-size:13.5px;color:#2E2745">${esc(APP.credit || APP.author)}</div>
             <a href="tel:${esc(APP.phone)}" style="display:inline-block;margin-top:2px;font-size:12px;font-weight:800;color:#3573BE;text-decoration:none">للتواصل: ${esc(APP.phone)}</a>
           </div>
-        </div>
+        </div></div>
       </div>
       <div class="mascot floaty">${ART.tigerHead}</div>
     </div>

@@ -320,27 +320,37 @@ ART.classroom = S(`${DEFS}
 ART.hello = S(`${DEFS}
   <rect x="0" y="0" width="200" height="200" fill="url(#skyG)"/>
   <path d="M0,168 q100,-14 200,0 l0,32 l-200,0 z" fill="#BFE8B0"/>
-  ${kid({ ...MAYA, x: 100, y: 176, s: 1.02, pose: "wave", mouth: "open" })}
-  ${bubble(18, 14, 92, "Hello!")}
+  <circle cx="44" cy="42" r="21" fill="${P.sun}" stroke="${P.ink}" stroke-width="2.6"/>
+  <path d="M44,12 v-8 M44,72 v8 M14,42 h-8 M74,42 h8 M23,21 l-6,-6 M65,21 l6,-6 M23,63 l-6,6 M65,63 l6,6"
+    stroke="${P.sunD}" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M148,40 l4,10 l10,4 l-10,4 l-4,10 l-4,-10 l-10,-4 l10,-4 z" fill="${P.coral}" opacity=".8"/>
+  <path d="M170,88 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3 z" fill="${P.teal}" opacity=".75"/>
+  ${kid({ ...MAYA, x: 96, y: 176, s: 1.02, pose: "wave", mouth: "open" })}
 `);
 
 ART.goodbye = S(`${DEFS}
   <rect x="0" y="0" width="200" height="200" fill="url(#warmG)"/>
-  <rect x="118" y="60" width="62" height="112" rx="4" fill="#D9B486" stroke="${P.ink}" stroke-width="2.8"/>
-  <rect x="126" y="70" width="46" height="44" rx="3" fill="#BFE3FF" stroke="${P.ink}" stroke-width="2.4"/>
-  <circle cx="172" cy="120" r="3" fill="${P.ink}"/>
+  <rect x="112" y="48" width="74" height="124" rx="5" fill="#D9B486" stroke="${P.ink}" stroke-width="2.8"/>
+  <rect x="120" y="58" width="58" height="50" rx="3" fill="#BFE3FF" stroke="${P.ink}" stroke-width="2.4"/>
+  <circle cx="176" cy="118" r="3.4" fill="${P.ink}"/>
   <path d="M0,172 q100,-12 200,0 l0,28 l-200,0 z" fill="#EADFC8"/>
-  ${kid({ ...HANA, x: 74, y: 176, s: 1.02, pose: "wave", mouth: "open" })}
-  ${bubble(12, 16, 108, "Goodbye!", "#FFF3D6")}
-  <path d="M40,120 q-14,-6 -18,4" stroke="${P.coral}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+  ${kid({ ...HANA, x: 70, y: 176, s: 1.02, pose: "wave", mouth: "smile" })}
+  <rect x="96" y="136" width="24" height="19" rx="3" fill="${P.coralD}" stroke="${P.ink}" stroke-width="2.2"/>
+  <path d="M108,136 v-6 q0,-4 4,-4" stroke="${P.ink}" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+  <path d="M34,124 q-12,-6 -16,3" stroke="${P.coral}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"/>
+  <path d="M26,150 q-9,-1 -13,3 M34,160 q-10,-1 -15,4" stroke="${P.woodD}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"/>
 `);
 
 ART.shakeHands = S(`${DEFS}
   <rect x="0" y="0" width="200" height="200" fill="url(#skyG)"/>
   <path d="M0,170 q100,-14 200,0 l0,30 l-200,0 z" fill="#BFE8B0"/>
-  ${kid({ ...MAYA, x: 74, y: 176, s: .95, pose: "out" })}
-  ${kid({ ...HANA, x: 126, y: 176, s: .95, pose: "out" })}
-  <path d="M78,80 q-8,-10 -4,-18 M122,80 q8,-10 4,-18" stroke="${P.sun}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  ${kid({ ...MAYA, x: 74, y: 176, s: .95, pose: "out", mouth: "open" })}
+  ${kid({ ...HANA, x: 126, y: 176, s: .95, pose: "out", mouth: "open" })}
+  <g>
+    <rect x="88" y="103" width="24" height="14" rx="7" fill="${P.skinA}" stroke="${P.ink}" stroke-width="2.4"/>
+    <path d="M94,104 v12 M100,104 v12 M106,104 v12" stroke="${P.ink}" stroke-width="1.3" opacity=".45"/>
+  </g>
+  <path d="M78,74 q-9,-11 -5,-20 M122,74 q9,-11 5,-20" stroke="${P.sun}" stroke-width="3" fill="none" stroke-linecap="round"/>
 `);
 
 ART.play = S(`${DEFS}

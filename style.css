@@ -257,13 +257,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes draw{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+@keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
 .screen{animation:pop .22s ease-out both}
 .wave-arm{animation:wave 1.5s ease-in-out infinite}
 .floaty{animation:floaty 2.6s ease-in-out infinite}
 
 /* stroke-order letter animation (video) */
-.stroke-set path{stroke-dasharray:240;stroke-dashoffset:0}
+.stroke-set path{stroke-dasharray:1000;stroke-dashoffset:0}
 .drawing .stroke-set path{stroke-dashoffset:240;animation:draw .9s .25s ease-out forwards}
 .drawing .stroke-set .s2{animation-delay:1.15s}
 .drawing .stroke-set .s3{animation-delay:2.05s}

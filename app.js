@@ -419,7 +419,7 @@ function viewLesson(id, tab) {
 /* ---------- learn ---------- */
 function viewLearn(L) {
   const goals = `<div class="card"><h3><span class="n">✓</span> في هذا الدرس</h3>
-    <div class="hint">${L.goals.map(g => "• " + mix(g)).join("<br>")}</div></div>`;
+    <div class="hint">${L.goals.map(g => `<div class="goal" dir="rtl"><span class="b">•</span><span class="t">${mix(g)}</span></div>`).join("")}</div></div>`;
 
   const dialog = L.dialog ? `<div class="card">
       <h3><span class="n">1</span> الحوار <small style="font-weight:700;color:#8A82A0;font-size:11px">اضغط على أي جملة لتسمعها</small></h3>

@@ -314,3 +314,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .hint .goal{display:flex;gap:7px;align-items:flex-start}
 .hint .goal .b{flex:0 0 auto;line-height:1.55}
 .hint .goal .t{flex:1 1 auto;text-align:right;line-height:1.55}
+
+/* inline star row (SVG) */
+.kicker svg{display:inline-block;vertical-align:-2px}
+.result .stars{display:flex;justify-content:center;gap:3px;font-size:0;letter-spacing:0}

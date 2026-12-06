@@ -4,6 +4,14 @@
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* Mixed Arabic + English on one line: wrap each English run in its own
+   isolated LTR span so the bidi algorithm cannot pull it out of place and
+   its full stop / separator cannot jump to the other end of the line. */
+const LATRUN = /[A-Za-z][A-Za-z0-9'\u2019\-]*(?:(?:[ \t\u00a0]*[\u00b7,;:.!?\-][ \t\u00a0]*|[ \t\u00a0]+)[A-Za-z0-9][A-Za-z0-9'\u2019\-]*)*[.!?]?/g;
+const mix = s => esc(s)
+  .replace(/\s*\u00b7\s*/g, "\u00a0\u00b7 ")
+  .replace(LATRUN, m => `<bdi dir="ltr">${m}</bdi>`);
 const el = id => document.getElementById(id);
 
 function toast(msg) {
@@ -411,7 +419,7 @@ function viewLesson(id, tab) {
 /* ---------- learn ---------- */
 function viewLearn(L) {
   const goals = `<div class="card"><h3><span class="n">✓</span> في هذا الدرس</h3>
-    <div class="hint">${L.goals.map(g => "• " + esc(g)).join("<br>")}</div></div>`;
+    <div class="hint">${L.goals.map(g => "• " + mix(g)).join("<br>")}</div></div>`;
 
   const dialog = L.dialog ? `<div class="card">
       <h3><span class="n">1</span> الحوار <small style="font-weight:700;color:#8A82A0;font-size:11px">اضغط على أي جملة لتسمعها</small></h3>
@@ -696,27 +704,27 @@ const Quiz = {
     if (q.type === "listen") {
       this.ansIndex = q.ans;
       inner = `<div class="q-prompt"><button class="spk-big" data-say="${esc(q.say)}" data-lang="en" data-rate="0.8">${IC.spk}</button>
-          <span>${esc(q.prompt)}</span></div>
+          <span>${mix(q.prompt)}</span></div>
         <div class="opts">${q.options.map((k, idx) => `
           <button class="opt" data-opt="${idx}"><div class="pic">${ART[k] || ""}</div></button>`).join("")}</div>`;
 
     } else if (q.type === "listenWord") {
       this.ansIndex = q.ans;
       inner = `<div class="q-prompt"><button class="spk-big" data-say="${esc(q.say)}" data-lang="en" data-rate="0.8">${IC.spk}</button>
-          <span>${esc(q.prompt)}</span></div>
+          <span>${mix(q.prompt)}</span></div>
         <div class="pic-hero">${ART[q.pic] || ""}</div>
         <div class="opts ${q.options.length === 2 ? "two" : ""}" style="margin-top:10px">
           ${q.options.map((w, idx) => `<button class="opt word-opt" data-opt="${idx}" data-word="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
 
     } else if (q.type === "word") {
       this.ansIndex = q.ans;
-      inner = `<div class="q-prompt"><span>${esc(q.prompt)}</span></div>
+      inner = `<div class="q-prompt"><span>${mix(q.prompt)}</span></div>
         <div class="pic-hero">${ART[q.art] || ""}</div>
         <div class="opts" style="margin-top:10px">${q.options.map((w, idx) => `
           <button class="opt word-opt" data-opt="${idx}" data-word="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
 
     } else if (q.type === "tf") {
-      inner = `<div class="q-prompt"><span>${esc(q.prompt)}</span></div>
+      inner = `<div class="q-prompt"><span>${mix(q.prompt)}</span></div>
         <div class="pic-hero">${ART[q.art] || ""}</div>
         <div style="text-align:center;font-size:24px;font-weight:800;direction:ltr;margin:6px 0 10px">${esc(q.label)}</div>
         <div class="tf-row">
@@ -726,21 +734,21 @@ const Quiz = {
 
     } else if (q.type === "letter") {
       this.ansIndex = q.ans;
-      inner = `<div class="q-prompt"><span>${esc(q.prompt)}</span></div>
+      inner = `<div class="q-prompt"><span>${mix(q.prompt)}</span></div>
         <div class="opts text">${q.options.map((w, idx) => `
           <button class="opt text-opt" data-opt="${idx}" data-word="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
 
     } else if (q.type === "reply") {
       this.ansIndex = q.ans;
       inner = `<div class="q-prompt"><button class="spk-big" data-say="${esc(q.say)}" data-lang="en" data-rate="0.85">${IC.spk}</button>
-          <span>${esc(q.prompt)}</span></div>
+          <span>${mix(q.prompt)}</span></div>
         <div class="opts text">${q.options.map((w, idx) => `
           <button class="opt text-opt" data-opt="${idx}" data-word="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
 
     } else if (q.type === "count") {
       this.ansIndex = q.n - 1;
       const items = Array.from({ length: q.n }, () => `<div class="count-item">${ART[q.art] || ""}</div>`).join("");
-      inner = `<div class="q-prompt"><span>${esc(q.prompt)}</span></div>
+      inner = `<div class="q-prompt"><span>${mix(q.prompt)}</span></div>
         <div class="count-box">${items}</div>
         <div class="opts nums">${[1, 2, 3, 4, 5].map((n, idx) => `
           <button class="opt num-opt" data-opt="${idx}">${n}</button>`).join("")}</div>`;
@@ -750,7 +758,7 @@ const Quiz = {
       this.ansIndex = m.ans;
       const chars = q.word.split("").map((c, i) =>
         i === q.idx ? `<span class="gap">?</span>` : `<span>${esc(c)}</span>`).join("");
-      inner = `<div class="q-prompt"><span>${esc(q.prompt)}</span></div>
+      inner = `<div class="q-prompt"><span>${mix(q.prompt)}</span></div>
         <div class="pic-hero">${ART[q.art] || ""}</div>
         <div class="miss-word" dir="ltr">${chars}</div>
         <div class="opts letters">${m.opts.map((c, idx) => `
@@ -761,14 +769,14 @@ const Quiz = {
       const words = shuffleSeeded(pairs.map((p, i) => ({ w: p.w, i })), pairs.length * 3 + 1);
       const pics = shuffleSeeded(pairs.map((p, i) => ({ art: p.art, i })), pairs.length * 5 + 7);
       this.matchState = { sel: null, matched: [], mistakes: 0, total: pairs.length };
-      inner = `<div class="q-prompt"><span>${esc(q.prompt)}</span></div>
+      inner = `<div class="q-prompt"><span>${mix(q.prompt)}</span></div>
         <div class="match" id="matchBox">
           <div class="mcol">${words.map(o => `<button class="mchip mw" data-mw="${o.i}">${esc(o.w)}</button>`).join("")}</div>
           <div class="mcol pics">${pics.map(o => `<button class="mchip mp" data-mp="${o.i}">${ART[o.art] || ""}</button>`).join("")}</div>
         </div>`;
 
     } else if (q.type === "copy") {
-      inner = `<div class="q-prompt"><span>${esc(q.prompt)}</span></div>
+      inner = `<div class="q-prompt"><span>${mix(q.prompt)}</span></div>
         <div class="copy-say" dir="ltr">${esc(q.sentence)}</div>
         <div class="trace-wrap"><canvas id="copyPad"></canvas></div>
         <div class="row" style="margin-top:10px"><button class="btn green wide" id="copyDone">تم ✔</button></div>`;

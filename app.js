@@ -353,6 +353,15 @@ function viewHome() {
     </div>
     <div class="section-title"><span class="dot"></span> الوحدات</div>
     <div class="units">${cards}</div>
+    ${typeof BANK !== "undefined" && BANK.groups.length ? `
+    <div class="section-title"><span class="dot"></span> التقييمات</div>
+    <div class="lessons">
+      <button class="lesson-card test" data-go="#/bank">
+        <div class="thumb">${ART.board}</div>
+        <div class="txt"><div class="kicker">التقييمات · ${BANK.groups.length} تدريب</div>
+          <div class="name">${esc(BANK.en)}<small>${esc(BANK.note)}</small></div></div>
+        <div class="go">›</div></button>
+    </div>` : ""}
     ${footer()}
   </div>`;
 }
@@ -516,6 +525,44 @@ function viewTest(T) {
     <div class="unit-head">
       <div class="badge">${ART.board}</div>
       <div><h2>${esc(T.en)}</h2><p>${esc(T.ar)}</p></div>
+    </div>
+    <div id="quizRoot"></div>
+    ${footer()}
+  </div>`;
+}
+
+/* ---------- assessments (the question bank) ---------- */
+function viewBank() {
+  const cards = BANK.groups.map(g => {
+    const pr = Progress.get(g.id);
+    return `<button class="lesson-card" data-go="#/bank/${g.id}">
+      <div class="thumb">${ART.board}</div>
+      <div class="txt">
+        <div class="kicker">تدريب ${g.n} ${pr ? "· " + starRow(pr.stars) : ""}</div>
+        <div class="name">${esc(g.en)}<small>${g.quiz.length} أسئلة · مثل اختبار صغير</small></div>
+      </div>
+      <div class="go">›</div>
+    </button>`;
+  }).join("");
+
+  return `<div class="screen">
+    ${topbar("#/", "التقييمات", BANK.en)}
+    <div class="unit-head">
+      <div class="badge">${ART.board}</div>
+      <div><h2>${esc(BANK.en)}</h2><p>${esc(BANK.ar)}</p></div>
+    </div>
+    <div class="section-title"><span class="dot"></span> تدريبات على كل الوحدات</div>
+    <div class="lessons">${cards}</div>
+    ${footer()}
+  </div>`;
+}
+
+function viewBankGroup(G) {
+  return `<div class="screen">
+    ${topbar(G.back || "#/bank", G.kicker || ("تدريب " + G.n), G.en)}
+    <div class="unit-head">
+      <div class="badge">${ART.board}</div>
+      <div><h2>${esc(G.en)}</h2><p>${esc(G.ar)}</p></div>
     </div>
     <div id="quizRoot"></div>
     ${footer()}
@@ -748,9 +795,10 @@ const Quiz = {
     } else if (q.type === "count") {
       this.ansIndex = q.n - 1;
       const items = Array.from({ length: q.n }, () => `<div class="count-item">${ART[q.art] || ""}</div>`).join("");
+      const nums = Array.from({ length: Math.max(5, q.n) }, (_, k) => k + 1);
       inner = `<div class="q-prompt"><span>${mix(q.prompt)}</span></div>
         <div class="count-box">${items}</div>
-        <div class="opts nums">${[1, 2, 3, 4, 5].map((n, idx) => `
+        <div class="opts nums">${nums.map((n, idx) => `
           <button class="opt num-opt" data-opt="${idx}">${n}</button>`).join("")}</div>`;
 
     } else if (q.type === "missing") {
@@ -894,6 +942,7 @@ const Quiz = {
       <div class="row">
         <button class="btn ghost" id="again">${IC.redo} أعد الأسئلة</button>
         ${nextL ? `<button class="btn primary" data-go="#/lesson/${nextL}/learn">الدرس التالي ›</button>`
+                : this.L.back ? `<button class="btn primary" data-go="${this.L.back}">كل التقييمات ›</button>`
                 : `<button class="btn primary" data-go="#/unit/${this.L.unit}">دروس الوحدة ›</button>`}
       </div>
     </div>`;
@@ -1027,6 +1076,7 @@ function parse() {
   if (p[0] === "unit") return { view: "unit", n: parseInt(p[1], 10) };
   if (p[0] === "test") return { view: "test", n: parseInt(p[1], 10) };
   if (p[0] === "lesson") return { view: "lesson", id: p[1], tab: p[2] || "learn" };
+  if (p[0] === "bank") return { view: "bank", id: p[1] };
   return { view: "home" };
 }
 
@@ -1037,7 +1087,8 @@ function render() {
   const app = el("app");
   Player.stop();
 
-  const needsCode = (r.view === "test") || (r.view === "lesson" && r.tab === "quiz");
+  const needsCode = (r.view === "test") || (r.view === "lesson" && r.tab === "quiz")
+    || (r.view === "bank" && r.id);
   if (needsCode && !Codes.has()) {
     app.innerHTML = viewGate();
     initGate();
@@ -1051,6 +1102,16 @@ function render() {
     if (!T) { location.hash = "#/"; return; }
     app.innerHTML = viewTest(T);
     Quiz.init(T);
+  }
+  else if (r.view === "bank") {
+    if (typeof BANK === "undefined") { location.hash = "#/"; return; }
+    if (!r.id) { app.innerHTML = viewBank(); }
+    else {
+      const G = BANK.groups.find(g => g.id === r.id);
+      if (!G) { location.hash = "#/bank"; return; }
+      app.innerHTML = viewBankGroup(G);
+      Quiz.init(G);
+    }
   }
   else if (r.view === "lesson") {
     const L = LESSONS[r.id];

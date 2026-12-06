@@ -30,8 +30,11 @@ const UNITS = [
     en: "I Love My Family", ar: "أحب عائلتي",
     lessons: ["u3l1", "u3l2", "u3l3", "u3l4"]
   },
-  { n: 4, ready: false, color: "purple", icon: "ill",
-    en: "My Body and My Senses", ar: "جسمي وحواسي" },
+  {
+    n: 4, ready: true, color: "purple", icon: "head",
+    en: "My Body and My Senses", ar: "جسمي وحواسي",
+    lessons: ["u4l1", "u4l2", "u4l3", "u4l4"]
+  },
   { n: 5, ready: false, color: "green", icon: "tiger",
     en: "On the Farm", ar: "في المزرعة" },
   { n: 6, ready: false, color: "blue", icon: "insect",
@@ -731,6 +734,260 @@ const LESSONS = {
       { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "Dd is for dog." }
     ]
   },
+
+  /* ======================= UNIT 4 · LESSON 1 ======================= */
+  u4l1: {
+    id: "u4l1", unit: 4, n: 1, kind: "talk", color: "coral",
+    en: "My Body", ar: "جسمي", icon: "head",
+    goals: [
+      "أسمّي أجزاء وجهي بالإنجليزية.",
+      "أقول: I have 1 nose. · I have 2 eyes.",
+      "أعرف معاني: head · eyes · ears · nose · mouth · tongue"
+    ],
+    dialog: [
+      { who: "Maya", en: "Look at me! This is my head.", ar: "انظري إليّ! هذا رأسي." },
+      { who: "Hana", en: "I have 1 head.", ar: "عندي رأس واحد." },
+      { who: "Maya", en: "These are my eyes. I have 2 eyes.", ar: "هاتان عيناي. عندي عينان." },
+      { who: "Hana", en: "My eyes are brown.", ar: "عيوني بنية." },
+      { who: "Maya", en: "This is my nose. I have 1 nose.", ar: "هذا أنفي. عندي أنف واحد." },
+      { who: "Hana", en: "And this is my mouth.", ar: "وهذا فمي." },
+      { who: "Maya", en: "This is my tongue. I have 1 tongue.", ar: "هذا لساني. عندي لسان واحد." },
+      { who: "Hana", en: "These are my ears. I have 2 ears.", ar: "هاتان أذناي. عندي أذنان." }
+    ],
+    vocab: [
+      { w: "head", syl: ["head"], ar: "رأس", art: "head" },
+      { w: "eyes", syl: ["eyes"], ar: "عيون", art: "eyes" },
+      { w: "ears", syl: ["ears"], ar: "آذان", art: "ears" },
+      { w: "nose", syl: ["nose"], ar: "أنف", art: "nose" },
+      { w: "mouth", syl: ["mouth"], ar: "فم", art: "mouth" },
+      { w: "tongue", syl: ["tongue"], ar: "لسان", art: "tongue" }
+    ],
+    phrases: [
+      { en: "This is my head.", ar: "هذا رأسي." },
+      { en: "I have 1 nose.", ar: "عندي أنف واحد." },
+      { en: "I have 2 eyes.", ar: "عندي عينان." }
+    ],
+    video: [
+      { art: "head", cap: "This is my head.", ar: "هذا رأسي.",
+        say: [{ t: "This is my head.", lang: "en", rate: .85 }, { t: "هذا رأسي", lang: "ar" }], hold: 4800 },
+      { art: "eyes", cap: "These are my eyes.", ar: "هاتان عيناي.",
+        say: [{ t: "These are my eyes.", lang: "en", rate: .85 }, { t: "هاتان عيناي", lang: "ar" }], hold: 4800 },
+      { art: "ears", cap: "These are my ears.", ar: "هاتان أذناي.",
+        say: [{ t: "These are my ears.", lang: "en", rate: .85 }, { t: "هاتان أذناي", lang: "ar" }], hold: 4800 },
+      { art: "nose", cap: "This is my nose.", ar: "هذا أنفي.",
+        say: [{ t: "This is my nose.", lang: "en", rate: .85 }, { t: "هذا أنفي", lang: "ar" }], hold: 4600 },
+      { art: "mouth", cap: "This is my mouth.", ar: "هذا فمي.",
+        say: [{ t: "This is my mouth.", lang: "en", rate: .85 }, { t: "هذا فمي", lang: "ar" }], hold: 4600 },
+      { art: "tongue", cap: "This is my tongue.", ar: "هذا لساني.",
+        say: [{ t: "This is my tongue.", lang: "en", rate: .85 }, { t: "هذا لساني", lang: "ar" }], hold: 4600 },
+      { art: "head", cap: "I have 1 head and 2 eyes.", ar: "عندي رأس واحد وعينان.",
+        say: [{ t: "I have one head and two eyes.", lang: "en", rate: .85 }, { t: "عندي رأس واحد وعينان", lang: "ar" }], hold: 5600 },
+      { art: "mouth", cap: "I have 1 mouth and 1 tongue.", ar: "عندي فم واحد ولسان واحد.",
+        say: [{ t: "I have one mouth and one tongue.", lang: "en", rate: .85 }, { t: "عندي فم واحد ولسان واحد", lang: "ar" }], hold: 5600 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "head", say: "head", options: ["head", "nose"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "eyes", say: "eyes", options: ["ears", "eyes"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "mouth", label: "mouth", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "ears", label: "eyes", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "nose", w: "nose" }, { art: "mouth", w: "mouth" }, { art: "eyes", w: "eyes" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "head", word: "head", idx: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "tongue", say: "tongue", options: ["tongue", "mouth"], ans: 0 },
+      { type: "reply", say: "How many eyes?", prompt: "اسمع السؤال واختر الإجابة", options: ["I have 2 eyes.", "I have 1 nose.", "Goodbye!"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "I have two eyes." }
+    ]
+  },
+
+  /* ======================= UNIT 4 · LESSON 2 ======================= */
+  u4l2: {
+    id: "u4l2", unit: 4, n: 2, kind: "phonics", color: "mint",
+    en: "Phonics · Rr & Kk", ar: "الصوتيات · حرفا Rr و Kk", icon: "letterR",
+    goals: [
+      "أسمع صوت /r/ وأربطه بحرف Rr.",
+      "أسمع صوت /k/ وأربطه بحرف Kk.",
+      "أعرف معاني: red · rabbit · rocket · kite · king · kitchen"
+    ],
+    dialog: [
+      { who: "Maya", en: "Listen: /r/ /r/ red.", ar: "اسمعي: ر red." },
+      { who: "Hana", en: "/r/ rabbit, /r/ rocket.", ar: "ر rabbit، ر rocket." },
+      { who: "Maya", en: "Rr is for red and rabbit.", ar: "حرف Rr لكلمتي red و rabbit." },
+      { who: "Hana", en: "Now listen: /k/ /k/ kite.", ar: "والآن اسمعي: ك kite." },
+      { who: "Maya", en: "/k/ king, /k/ kitchen.", ar: "ك king، ك kitchen." },
+      { who: "Hana", en: "Kk is for kite and king.", ar: "حرف Kk لكلمتي kite و king." },
+      { who: "Maya", en: "Red kite, big king!", ar: "طائرة ورقية حمراء، ملك كبير!" },
+      { who: "Hana", en: "I can hear /r/ and /k/!", ar: "أستطيع أن أسمع صوتي /r/ و /k/!" }
+    ],
+    vocab: [
+      { w: "red", syl: ["red"], ar: "أحمر", art: "colorRed" },
+      { w: "rabbit", syl: ["rab", "bit"], ar: "أرنب", art: "rabbit" },
+      { w: "rocket", syl: ["rock", "et"], ar: "صاروخ", art: "rocket" },
+      { w: "kite", syl: ["kite"], ar: "طائرة ورقية", art: "kite" },
+      { w: "king", syl: ["king"], ar: "ملك", art: "king" },
+      { w: "kitchen", syl: ["kitch", "en"], ar: "مطبخ", art: "kitchen" }
+    ],
+    phrases: [
+      { en: "Rr is for red.", ar: "حرف Rr لكلمة red." },
+      { en: "Kk is for kite.", ar: "حرف Kk لكلمة kite." },
+      { en: "I can hear /r/ and /k/.", ar: "أسمع صوتي /r/ و /k/." }
+    ],
+    video: [
+      { art: "letterR", cap: "This is letter Rr.", ar: "هذا حرف Rr.",
+        say: [{ t: "Letter R. Rr.", lang: "en", rate: .85 }, { t: "حرف Rr", lang: "ar" }], hold: 4800 },
+      { art: "colorRed", cap: "/r/ /r/ red.", ar: "ر red.",
+        say: [{ t: "Red.", lang: "en", rate: .8 }, { t: "أحمر", lang: "ar" }], hold: 4200 },
+      { art: "rabbit", cap: "/r/ /r/ rabbit.", ar: "ر rabbit.",
+        say: [{ t: "Rabbit.", lang: "en", rate: .8 }, { t: "أرنب", lang: "ar" }], hold: 4400 },
+      { art: "rocket", cap: "/r/ /r/ rocket.", ar: "ر rocket.",
+        say: [{ t: "Rocket.", lang: "en", rate: .8 }, { t: "صاروخ", lang: "ar" }], hold: 4400 },
+      { art: "letterK", cap: "This is letter Kk.", ar: "هذا حرف Kk.",
+        say: [{ t: "Letter K. Kk.", lang: "en", rate: .85 }, { t: "حرف Kk", lang: "ar" }], hold: 4800 },
+      { art: "kite", cap: "/k/ /k/ kite.", ar: "ك kite.",
+        say: [{ t: "Kite.", lang: "en", rate: .8 }, { t: "طائرة ورقية", lang: "ar" }], hold: 4400 },
+      { art: "king", cap: "/k/ /k/ king.", ar: "ك king.",
+        say: [{ t: "King.", lang: "en", rate: .8 }, { t: "ملك", lang: "ar" }], hold: 4200 },
+      { art: "kitchen", cap: "/k/ /k/ kitchen.", ar: "ك kitchen.",
+        say: [{ t: "Kitchen.", lang: "en", rate: .8 }, { t: "مطبخ", lang: "ar" }], hold: 4400 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "rabbit", say: "rabbit", options: ["rabbit", "rocket"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "kite", say: "kite", options: ["king", "kite"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "rocket", label: "rocket", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "king", label: "kite", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "rabbit", w: "rabbit" }, { art: "kitchen", w: "kitchen" }, { art: "king", w: "king" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "kite", word: "kite", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Rr؟", options: ["rabbit", "kite"], ans: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Kk؟", options: ["rocket", "kitchen"], ans: 1 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "Kk is for kite." }
+    ]
+  },
+
+  /* ======================= UNIT 4 · LESSON 3 ======================= */
+  u4l3: {
+    id: "u4l3", unit: 4, n: 3, kind: "talk", color: "blue",
+    en: "My Hands and Feet", ar: "يداي وقدمي", icon: "hand",
+    goals: [
+      "أسمّي أطرافي بالإنجليزية.",
+      "أقول: These are my hands. · This is my foot.",
+      "أعرف معاني: arm · hand · leg · foot · toes"
+    ],
+    dialog: [
+      { who: "Maya", en: "These are my arms.", ar: "هاتان ذراعاي." },
+      { who: "Hana", en: "These are my hands. I have 2 hands.", ar: "هاتان يداي. عندي يدان." },
+      { who: "Maya", en: "This is my leg.", ar: "هذه ساقي." },
+      { who: "Hana", en: "These are my legs. I have 2 legs.", ar: "هاتان ساقاي. عندي ساقان." },
+      { who: "Maya", en: "This is my foot. I have 2 feet.", ar: "هذه قدمي. عندي قدمان." },
+      { who: "Hana", en: "Look at my toes!", ar: "انظري إلى أصابع قدمي!" },
+      { who: "Maya", en: "How many toes?", ar: "كم إصبعًا؟" },
+      { who: "Hana", en: "I have 10 toes!", ar: "عندي عشرة أصابع!" }
+    ],
+    vocab: [
+      { w: "arm", syl: ["arm"], ar: "ذراع", art: "arm" },
+      { w: "hand", syl: ["hand"], ar: "يد", art: "hand" },
+      { w: "leg", syl: ["leg"], ar: "ساق", art: "leg" },
+      { w: "foot", syl: ["foot"], ar: "قدم", art: "foot" },
+      { w: "toes", syl: ["toes"], ar: "أصابع القدم", art: "toes" }
+    ],
+    phrases: [
+      { en: "These are my hands.", ar: "هاتان يداي." },
+      { en: "This is my foot.", ar: "هذه قدمي." },
+      { en: "I have 2 hands.", ar: "عندي يدان." }
+    ],
+    video: [
+      { art: "arm", cap: "This is my arm.", ar: "هذه ذراعي.",
+        say: [{ t: "This is my arm.", lang: "en", rate: .85 }, { t: "هذه ذراعي", lang: "ar" }], hold: 4600 },
+      { art: "hand", cap: "This is my hand.", ar: "هذه يدي.",
+        say: [{ t: "This is my hand.", lang: "en", rate: .85 }, { t: "هذه يدي", lang: "ar" }], hold: 4600 },
+      { art: "hand", cap: "I have 2 hands.", ar: "عندي يدان.",
+        say: [{ t: "I have two hands.", lang: "en", rate: .85 }, { t: "عندي يدان", lang: "ar" }], hold: 4800 },
+      { art: "leg", cap: "This is my leg.", ar: "هذه ساقي.",
+        say: [{ t: "This is my leg.", lang: "en", rate: .85 }, { t: "هذه ساقي", lang: "ar" }], hold: 4600 },
+      { art: "foot", cap: "This is my foot.", ar: "هذه قدمي.",
+        say: [{ t: "This is my foot.", lang: "en", rate: .85 }, { t: "هذه قدمي", lang: "ar" }], hold: 4600 },
+      { art: "toes", cap: "These are my toes.", ar: "هذه أصابع قدمي.",
+        say: [{ t: "These are my toes.", lang: "en", rate: .85 }, { t: "هذه أصابع قدمي", lang: "ar" }], hold: 4800 },
+      { art: "foot", cap: "I have 2 feet.", ar: "عندي قدمان.",
+        say: [{ t: "I have two feet.", lang: "en", rate: .85 }, { t: "عندي قدمان", lang: "ar" }], hold: 4600 },
+      { art: "hand", cap: "Clap your hands!", ar: "صفّقي بيديك!",
+        say: [{ t: "Clap your hands!", lang: "en", rate: .85 }, { t: "صفقي بيديك", lang: "ar" }], hold: 4600 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "hand", say: "hand", options: ["hand", "foot"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "foot", say: "foot", options: ["arm", "foot"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "leg", label: "leg", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "arm", label: "hand", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "arm", w: "arm" }, { art: "hand", w: "hand" }, { art: "toes", w: "toes" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "leg", word: "leg", idx: 0 },
+      { type: "word", prompt: "اختر الكلمة", art: "foot", options: ["foot", "hand"], ans: 0 },
+      { type: "reply", say: "How many hands?", prompt: "اسمع السؤال واختر الإجابة", options: ["I have 2 hands.", "I have 1 nose.", "Sit down."], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "These are my hands." }
+    ]
+  },
+
+  /* ======================= UNIT 4 · LESSON 4 ======================= */
+  u4l4: {
+    id: "u4l4", unit: 4, n: 4, kind: "talk", color: "purple",
+    en: "My Senses", ar: "حواسي", icon: "see",
+    goals: [
+      "أسمّي حواسي الخمس بالإنجليزية.",
+      "أقول: I can see with my eyes.",
+      "أعرف معاني: see · hear · smell · taste · touch"
+    ],
+    dialog: [
+      { who: "Maya", en: "I can see with my eyes.", ar: "أستطيع أن أرى بعينيّ." },
+      { who: "Hana", en: "I can hear with my ears.", ar: "أستطيع أن أسمع بأذنيّ." },
+      { who: "Maya", en: "I can smell with my nose.", ar: "أستطيع أن أشم بأنفي." },
+      { who: "Hana", en: "I can taste with my tongue.", ar: "أستطيع أن أتذوق بلساني." },
+      { who: "Maya", en: "I can touch with my hands.", ar: "أستطيع أن ألمس بيديّ." },
+      { who: "Hana", en: "The flower smells good!", ar: "رائحة الزهرة جميلة!" },
+      { who: "Maya", en: "The apple tastes sweet!", ar: "طعم التفاحة حلو!" },
+      { who: "Hana", en: "I have five senses!", ar: "عندي خمس حواس!" }
+    ],
+    vocab: [
+      { w: "see", syl: ["see"], ar: "يرى", art: "see" },
+      { w: "hear", syl: ["hear"], ar: "يسمع", art: "hear" },
+      { w: "smell", syl: ["smell"], ar: "يشمّ", art: "smell" },
+      { w: "taste", syl: ["taste"], ar: "يتذوق", art: "taste" },
+      { w: "touch", syl: ["touch"], ar: "يلمس", art: "touch" }
+    ],
+    phrases: [
+      { en: "I can see with my eyes.", ar: "أرى بعينيّ." },
+      { en: "I can hear with my ears.", ar: "أسمع بأذنيّ." },
+      { en: "I can touch with my hands.", ar: "ألمس بيديّ." }
+    ],
+    video: [
+      { art: "see", cap: "I can see with my eyes.", ar: "أستطيع أن أرى بعينيّ.",
+        say: [{ t: "I can see with my eyes.", lang: "en", rate: .85 }, { t: "أستطيع أن أرى بعيني", lang: "ar" }], hold: 5400 },
+      { art: "hear", cap: "I can hear with my ears.", ar: "أستطيع أن أسمع بأذنيّ.",
+        say: [{ t: "I can hear with my ears.", lang: "en", rate: .85 }, { t: "أستطيع أن أسمع بأذني", lang: "ar" }], hold: 5400 },
+      { art: "smell", cap: "I can smell with my nose.", ar: "أستطيع أن أشمّ بأنفي.",
+        say: [{ t: "I can smell with my nose.", lang: "en", rate: .85 }, { t: "أستطيع أن أشم بأنفي", lang: "ar" }], hold: 5400 },
+      { art: "taste", cap: "I can taste with my tongue.", ar: "أستطيع أن أتذوق بلساني.",
+        say: [{ t: "I can taste with my tongue.", lang: "en", rate: .85 }, { t: "أستطيع أن أتذوق بلساني", lang: "ar" }], hold: 5600 },
+      { art: "touch", cap: "I can touch with my hands.", ar: "أستطيع أن ألمس بيديّ.",
+        say: [{ t: "I can touch with my hands.", lang: "en", rate: .85 }, { t: "أستطيع أن ألمس بيدي", lang: "ar" }], hold: 5400 },
+      { art: "flower", cap: "The flower smells good.", ar: "رائحة الزهرة جميلة.",
+        say: [{ t: "The flower smells good.", lang: "en", rate: .85 }, { t: "رائحة الزهرة جميلة", lang: "ar" }], hold: 5200 },
+      { art: "apple", cap: "The apple tastes sweet.", ar: "طعم التفاحة حلو.",
+        say: [{ t: "The apple tastes sweet.", lang: "en", rate: .85 }, { t: "طعم التفاحة حلو", lang: "ar" }], hold: 5200 },
+      { art: "see", cap: "I have five senses!", ar: "عندي خمس حواس!",
+        say: [{ t: "I have five senses!", lang: "en", rate: .85 }, { t: "عندي خمس حواس", lang: "ar" }], hold: 4800 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "see", say: "see", options: ["see", "hear"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "hear", say: "hear", options: ["smell", "hear"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "smell", label: "smell", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "touch", label: "taste", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "see", w: "see" }, { art: "hear", w: "hear" }, { art: "touch", w: "touch" } ] },
+      { type: "word", prompt: "اختر الكلمة", art: "taste", options: ["taste", "smell"], ans: 0 },
+      { type: "reply", say: "What can you do with your eyes?", prompt: "اسمع السؤال واختر الإجابة", options: ["I can see with my eyes.", "I have 2 feet.", "Goodbye!"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "touch", say: "touch", options: ["taste", "touch"], ans: 1 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "I can see with my eyes." }
+    ]
+  },
 };
 
 
@@ -805,6 +1062,30 @@ const UNITTESTS = {
       { type: "letter", prompt: "أي كلمة تبدأ بحرف Pp؟", options: ["panda", "net"], ans: 0 },
       { type: "letter", prompt: "أي كلمة تبدأ بحرف Dd؟", options: ["hair", "drum"], ans: 1 },
       { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "This is my family." }
+    ]
+  },
+
+  4: {
+    id: "u4test", unit: 4, n: 5, isTest: true,
+    en: "Unit 4 Test", ar: "اختبار الوحدة الرابعة",
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "head", say: "head", options: ["head", "hand"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "rabbit", say: "rabbit", options: ["rocket", "rabbit"], ans: 1 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "hand", say: "hand", options: ["hand", "foot"], ans: 0 },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "eyes", w: "eyes" }, { art: "kite", w: "kite" }, { art: "leg", w: "leg" } ] },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "mouth", label: "mouth", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "king", label: "kite", ans: false },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "see", label: "see", ans: true },
+      { type: "word", prompt: "اختر الكلمة", art: "rocket", options: ["rocket", "rabbit"], ans: 0 },
+      { type: "word", prompt: "اختر الكلمة", art: "kitchen", options: ["kite", "kitchen"], ans: 1 },
+      { type: "word", prompt: "اختر الكلمة", art: "hear", options: ["hear", "smell"], ans: 0 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "head", word: "head", idx: 3 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "hand", word: "hand", idx: 2 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "foot", word: "foot", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Rr؟", options: ["rabbit", "kite"], ans: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Kk؟", options: ["red", "king"], ans: 1 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "I can see with my eyes." }
     ]
   },
 };

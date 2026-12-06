@@ -358,7 +358,7 @@ function viewHome() {
     <div class="lessons">
       <button class="lesson-card test" data-go="#/bank">
         <div class="thumb">${ART.board}</div>
-        <div class="txt"><div class="kicker">التقييمات · ${BANK.groups.length} تدريب</div>
+        <div class="txt"><div class="kicker">التقييمات · ${BANK.groups.length} تدريبًا</div>
           <div class="name">${esc(BANK.en)}<small>${esc(BANK.note)}</small></div></div>
         <div class="go">›</div></button>
     </div>` : ""}
@@ -539,7 +539,7 @@ function viewBank() {
       <div class="thumb">${ART.board}</div>
       <div class="txt">
         <div class="kicker">تدريب ${g.n} ${pr ? "· " + starRow(pr.stars) : ""}</div>
-        <div class="name">${esc(g.en)}<small>${g.quiz.length} أسئلة · مثل اختبار صغير</small></div>
+        <div class="name">${esc(g.en)}<small>${g.quiz.length} سؤال · مثل اختبار صغير</small></div>
       </div>
       <div class="go">›</div>
     </button>`;
@@ -899,7 +899,7 @@ const Quiz = {
       st.mistakes++;
       Sfx.no();
       const fb = el("fb");
-      if (fb) { fb.textContent = "جرّب صورة تانية 💪"; fb.className = "feedback no"; }
+      if (fb) { fb.textContent = "جرّب صورة تانية"; fb.className = "feedback no"; }
       st.sel = null;
       this.paintMatch();
     }
@@ -923,7 +923,7 @@ const Quiz = {
     } else {
       Sfx.no();
       if (btn) { btn.classList.add("wrong"); setTimeout(() => btn.classList.remove("wrong"), 600); }
-      if (fb) { fb.textContent = "حاول مرة أخرى 💪"; fb.className = "feedback no"; }
+      if (fb) { fb.textContent = "حاول مرة أخرى"; fb.className = "feedback no"; }
     }
   },
 
@@ -937,7 +937,7 @@ const Quiz = {
     const root = el("quizRoot");
     root.innerHTML = `<div class="result">
       <div class="stars">${starRow(stars)}</div>
-      <h2>${stars === 3 ? "ممتاز! 🎉" : stars === 2 ? "عمل رائع! 👏" : "أحسنت المحاولة! 💪"}</h2>
+      <h2>${stars === 3 ? "ممتاز!" : stars === 2 ? "عمل رائع!" : "أحسنت المحاولة!"}</h2>
       <p>أجبت صح على ${this.score} من ${total}</p>
       <div class="row">
         <button class="btn ghost" id="again">${IC.redo} أعد الأسئلة</button>

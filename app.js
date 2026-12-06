@@ -683,7 +683,7 @@ const Player = {
     const stage = el("scene");
     if (stage) {
       stage.innerHTML = `<div class="art">${ART.friends}</div>
-        <div class="caption"><div class="cap">Great job! 👏</div><div class="arcap">انتهى الفيديو — تفضل بمراجعة الشرح أو حل الأسئلة</div></div>`;
+        <div class="caption"><div class="cap">Great job!</div><div class="arcap">انتهى الفيديو — تفضل بمراجعة الشرح أو حل الأسئلة</div></div>`;
     }
     const vp2 = el("vplay");
     if (vp2) vp2.onclick = () => { this.i = 0; this.play(); };

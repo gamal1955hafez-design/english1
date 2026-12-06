@@ -202,6 +202,7 @@ function viewHome() {
         <h1>${esc(APP.en)}</h1>
         <p class="ar">${esc(APP.ar)}</p>
         <span class="term">${esc(APP.term)}</span>
+        <div class="credit-line" style="margin-top:12px;display:inline-block;white-space:nowrap;background:#FFF3D6;border:2.6px solid #2E2745;border-radius:999px;padding:6px 16px;font-weight:800;font-size:15px;color:#2E2745;box-shadow:0 3px 0 rgba(46,39,69,.12)">${esc(APP.credit || APP.author)}</div>
       </div>
       <div class="mascot floaty">${ART.tigerHead}</div>
     </div>

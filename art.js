@@ -544,3 +544,225 @@ ART.letterI = S(`${DEFS}
     <path class="s4" d="M136,76 h0.1" stroke="${P.teal}" stroke-width="15"/>
   </g>
 `);
+
+/* ============================================================
+   UNIT 2 · The Garden of Colors and Shapes
+   ============================================================ */
+
+ART.garden = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="url(#skyG)"/>
+  <circle cx="30" cy="28" r="20" fill="${P.sun}" stroke="${P.ink}" stroke-width="2.6"/>
+  <path d="M0,148 q100,-16 200,0 l0,52 l-200,0 z" fill="#BFE8B0"/>
+  <path d="M0,162 q100,-12 200,0 l0,38 l-200,0 z" fill="#8CD98C"/>
+  <g stroke="#3EA662" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M28,166 q-2,-24 6,-38"/><path d="M42,168 q0,-22 8,-34"/><path d="M56,166 q-2,-20 4,-32"/>
+    <path d="M148,166 q-2,-24 6,-38"/><path d="M162,168 q0,-22 8,-34"/><path d="M176,166 q-2,-20 4,-32"/>
+  </g>
+  <g>
+    <circle cx="34" cy="120" r="11" fill="${P.coral}" stroke="${P.ink}" stroke-width="2.4"/>
+    <circle cx="34" cy="120" r="4" fill="${P.sun}" stroke="${P.ink}" stroke-width="1.8"/>
+    <circle cx="58" cy="128" r="9" fill="${P.purple}" stroke="${P.ink}" stroke-width="2.4"/>
+    <circle cx="58" cy="128" r="3.4" fill="${P.sun}" stroke="${P.ink}" stroke-width="1.6"/>
+    <circle cx="160" cy="118" r="11" fill="${P.sun}" stroke="${P.ink}" stroke-width="2.4"/>
+    <circle cx="160" cy="118" r="4" fill="${P.coral}" stroke="${P.ink}" stroke-width="1.8"/>
+  </g>
+  <g transform="translate(100,86)">
+    <ellipse cx="0" cy="0" rx="6" ry="20" fill="${P.ink}"/>
+    <path d="M-2,-12 q-30,-24 -46,-2 q-2,20 26,16 z" fill="${P.purple}" stroke="${P.ink}" stroke-width="2.4"/>
+    <path d="M2,-12 q30,-24 46,-2 q2,20 -26,16 z" fill="${P.purple}" stroke="${P.ink}" stroke-width="2.4"/>
+    <path d="M-2,8 q-22,8 -32,26 q22,8 34,-10 z" fill="${P.teal}" stroke="${P.ink}" stroke-width="2.4"/>
+    <path d="M2,8 q22,8 32,26 q-22,8 -34,-10 z" fill="${P.teal}" stroke="${P.ink}" stroke-width="2.4"/>
+  </g>
+`);
+
+ART.sky = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="url(#skyG)"/>
+  <ellipse cx="58" cy="66" rx="34" ry="20" fill="#fff" stroke="${P.ink}" stroke-width="2.4" opacity=".95"/>
+  <ellipse cx="80" cy="58" rx="24" ry="18" fill="#fff" stroke="${P.ink}" stroke-width="2.4" opacity=".95"/>
+  <ellipse cx="146" cy="124" rx="30" ry="17" fill="#fff" stroke="${P.ink}" stroke-width="2.4" opacity=".95"/>
+  <ellipse cx="128" cy="118" rx="20" ry="15" fill="#fff" stroke="${P.ink}" stroke-width="2.4" opacity=".95"/>
+  <ellipse cx="54" cy="146" rx="24" ry="13" fill="#fff" stroke="${P.ink}" stroke-width="2.2" opacity=".8"/>
+`);
+
+ART.bird = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="url(#skyG)"/>
+  <path d="M18,150 q40,-16 82,-6" stroke="${P.woodD}" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cx="104" cy="118" rx="42" ry="34" fill="${P.sun}" stroke="${P.ink}" stroke-width="3"/>
+  <circle cx="140" cy="94" r="24" fill="${P.sun}" stroke="${P.ink}" stroke-width="3"/>
+  <path d="M162,90 l22,8 l-22,8 z" fill="${P.coralD}" stroke="${P.ink}" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="146" cy="88" r="4.2" fill="${P.ink}"/>
+  <path d="M96,110 q26,-14 44,6 q-22,12 -44,-6 z" fill="${P.sunD}" stroke="${P.ink}" stroke-width="2.4"/>
+  <path d="M78,124 q-30,4 -44,18 q28,4 46,-6 z" fill="${P.sunD}" stroke="${P.ink}" stroke-width="2.4"/>
+  <path d="M96,148 v16 M112,148 v16" stroke="${P.coralD}" stroke-width="4" stroke-linecap="round"/>
+`);
+
+ART.butterfly = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <ellipse cx="100" cy="104" rx="8" ry="34" fill="${P.ink}"/>
+  <circle cx="100" cy="64" r="9" fill="${P.ink}"/>
+  <path d="M100,58 q-10,-16 -22,-18" stroke="${P.ink}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M100,58 q10,-16 22,-18" stroke="${P.ink}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M96,86 q-46,-40 -70,-8 q-4,30 40,26 z" fill="${P.purple}" stroke="${P.ink}" stroke-width="3"/>
+  <path d="M104,86 q46,-40 70,-8 q4,30 -40,26 z" fill="${P.purple}" stroke="${P.ink}" stroke-width="3"/>
+  <path d="M96,116 q-40,10 -56,44 q34,14 58,-14 z" fill="${P.teal}" stroke="${P.ink}" stroke-width="3"/>
+  <path d="M104,116 q40,10 56,44 q-34,14 -58,-14 z" fill="${P.teal}" stroke="${P.ink}" stroke-width="3"/>
+  <circle cx="56" cy="92" r="7" fill="${P.sun}" stroke="${P.ink}" stroke-width="2.2"/>
+  <circle cx="144" cy="92" r="7" fill="${P.sun}" stroke="${P.ink}" stroke-width="2.2"/>
+`);
+
+ART.flower = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M100,120 v64" stroke="#3EA662" stroke-width="8" stroke-linecap="round"/>
+  <path d="M100,150 q-30,-4 -40,-22 q26,-8 40,12 z" fill="#8CD98C" stroke="${P.ink}" stroke-width="2.6"/>
+  <path d="M100,164 q30,-4 40,-22 q-26,-8 -40,12 z" fill="#8CD98C" stroke="${P.ink}" stroke-width="2.6"/>
+  <g>
+    <circle cx="100" cy="44" r="22" fill="${P.coral}" stroke="${P.ink}" stroke-width="2.8"/>
+    <circle cx="66" cy="72" r="22" fill="${P.coral}" stroke="${P.ink}" stroke-width="2.8"/>
+    <circle cx="134" cy="72" r="22" fill="${P.coral}" stroke="${P.ink}" stroke-width="2.8"/>
+    <circle cx="82" cy="108" r="22" fill="${P.coral}" stroke="${P.ink}" stroke-width="2.8"/>
+    <circle cx="118" cy="108" r="22" fill="${P.coral}" stroke="${P.ink}" stroke-width="2.8"/>
+  </g>
+  <circle cx="100" cy="80" r="22" fill="${P.sun}" stroke="${P.ink}" stroke-width="2.8"/>
+`);
+
+ART.grass = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#EAF7EE"/>
+  <path d="M0,158 q100,-14 200,0 l0,42 l-200,0 z" fill="#BFE8B0"/>
+  <g stroke="#3EA662" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M46,158 q-14,-40 -2,-74"/>
+    <path d="M66,160 q2,-46 20,-70"/>
+    <path d="M88,158 q-6,-52 6,-80"/>
+    <path d="M112,158 q6,-50 22,-72"/>
+    <path d="M134,160 q-4,-44 10,-66"/>
+    <path d="M154,158 q12,-38 24,-58"/>
+  </g>
+`);
+
+ART.sun = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="url(#skyG)"/>
+  <circle cx="100" cy="100" r="46" fill="${P.sun}" stroke="${P.ink}" stroke-width="3.4"/>
+  <g stroke="${P.sunD}" stroke-width="7" stroke-linecap="round">
+    <path d="M100,26 v-16"/><path d="M100,174 v16"/><path d="M26,100 h-16"/><path d="M174,100 h16"/>
+    <path d="M48,48 l-11,-11"/><path d="M152,48 l11,-11"/><path d="M48,152 l-11,11"/><path d="M152,152 l11,11"/>
+  </g>
+`);
+
+ART.star = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M100,22 L124,78 L184,86 L140,126 L152,186 L100,156 L48,186 L60,126 L16,86 L76,78 Z"
+    fill="${P.sun}" stroke="${P.ink}" stroke-width="3.4" stroke-linejoin="round"/>
+`);
+
+ART.snake = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#EAF7EE"/>
+  <path d="M40,166 q-20,-40 22,-50 q46,-12 62,-42 q12,-22 34,-18" stroke="#5FC77F" stroke-width="20"
+    fill="none" stroke-linecap="round"/>
+  <circle cx="160" cy="52" r="19" fill="#5FC77F" stroke="${P.ink}" stroke-width="3"/>
+  <circle cx="154" cy="46" r="3.6" fill="${P.ink}"/><circle cx="168" cy="46" r="3.6" fill="${P.ink}"/>
+  <path d="M180,60 l16,4 M180,60 l14,12" stroke="${P.coralD}" stroke-width="3" stroke-linecap="round"/>
+`);
+
+ART.ant = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <g stroke="${P.ink}" stroke-width="4.6" stroke-linecap="round" fill="none">
+    <path d="M74,120 q-24,-6 -34,-26"/><path d="M74,132 q-28,4 -40,22"/>
+    <path d="M96,124 q-6,-30 8,-46"/><path d="M96,136 q2,28 -10,42"/>
+    <path d="M120,120 q24,-6 34,-26"/><path d="M120,132 q28,4 40,22"/>
+  </g>
+  <ellipse cx="84" cy="128" rx="26" ry="22" fill="#C0562E" stroke="${P.ink}" stroke-width="3"/>
+  <ellipse cx="112" cy="126" rx="20" ry="17" fill="#D0662F" stroke="${P.ink}" stroke-width="3"/>
+  <circle cx="140" cy="120" r="18" fill="#C0562E" stroke="${P.ink}" stroke-width="3"/>
+  <path d="M148,106 q10,-16 22,-20" stroke="${P.ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M150,110 q14,-12 26,-10" stroke="${P.ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <circle cx="145" cy="116" r="3.2" fill="${P.ink}"/>
+`);
+
+ART.axe = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <rect x="92" y="52" width="14" height="126" rx="6" fill="${P.wood}" stroke="${P.ink}" stroke-width="2.8"/>
+  <path d="M92,60 q-34,-6 -46,26 q22,20 46,16 z" fill="#9AA6B2" stroke="${P.ink}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M92,74 q-22,-2 -30,14" stroke="#DCE3EA" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M106,62 q34,-4 44,26 q-20,18 -44,14 z" fill="#B7C1CC" stroke="${P.ink}" stroke-width="3" stroke-linejoin="round"/>
+`);
+
+ART.apple = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M100,74 q-6,-24 10,-34" stroke="${P.woodD}" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M110,52 q22,-16 34,2 q-20,12 -34,-2 z" fill="#5FC77F" stroke="${P.ink}" stroke-width="2.6"/>
+  <path d="M100,72 q-46,-8 -58,32 q-10,42 26,62 q18,10 32,2 q14,8 32,-2 q36,-20 26,-62 q-12,-40 -58,-32 z"
+    fill="#E8524B" stroke="${P.ink}" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M70,104 q-10,16 -2,34" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".45"/>
+`);
+
+ART.spoon = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <ellipse cx="100" cy="66" rx="34" ry="42" fill="#C9D3DD" stroke="${P.ink}" stroke-width="3"/>
+  <ellipse cx="100" cy="66" rx="22" ry="29" fill="#E7EDF3"/>
+  <rect x="92" y="104" width="16" height="70" rx="8" fill="#C9D3DD" stroke="${P.ink}" stroke-width="3"/>
+`);
+
+ART.circle = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <circle cx="100" cy="100" r="66" fill="${P.blue}" stroke="${P.ink}" stroke-width="3.6"/>
+`);
+
+ART.square = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <rect x="34" y="34" width="132" height="132" rx="8" fill="#E8524B" stroke="${P.ink}" stroke-width="3.6"/>
+`);
+
+ART.triangle = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M100,30 L172,166 L28,166 Z" fill="#5FC77F" stroke="${P.ink}" stroke-width="3.6" stroke-linejoin="round"/>
+`);
+
+ART.rectangle = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <rect x="20" y="56" width="160" height="88" rx="8" fill="${P.sun}" stroke="${P.ink}" stroke-width="3.6"/>
+`);
+
+ART.colorRed = S(`${DEFS}<rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M40,96 q6,-42 56,-44 q52,-2 62,38 q10,42 -28,58 q-42,16 -74,-6 q-22,-16 -16,-46 z" fill="#E8524B" stroke="${P.ink}" stroke-width="3.4"/></svg>`);
+ART.colorYellow = S(`${DEFS}<rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M40,96 q6,-42 56,-44 q52,-2 62,38 q10,42 -28,58 q-42,16 -74,-6 q-22,-16 -16,-46 z" fill="${P.sun}" stroke="${P.ink}" stroke-width="3.4"/></svg>`);
+ART.colorGreen = S(`${DEFS}<rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M40,96 q6,-42 56,-44 q52,-2 62,38 q10,42 -28,58 q-42,16 -74,-6 q-22,-16 -16,-46 z" fill="#5FC77F" stroke="${P.ink}" stroke-width="3.4"/></svg>`);
+ART.colorBlue = S(`${DEFS}<rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M40,96 q6,-42 56,-44 q52,-2 62,38 q10,42 -28,58 q-42,16 -74,-6 q-22,-16 -16,-46 z" fill="${P.blue}" stroke="${P.ink}" stroke-width="3.4"/></svg>`);
+
+ART.arrow = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <path d="M28,100 h108" stroke="${P.blue}" stroke-width="16" stroke-linecap="round"/>
+  <path d="M120,58 l58,42 l-58,42 z" fill="${P.blue}" stroke="${P.ink}" stroke-width="3" stroke-linejoin="round"/>
+`);
+
+ART.letterS = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <rect x="14" y="20" width="172" height="160" rx="22" fill="#fff" stroke="${P.ink}" stroke-width="3"/>
+  <line x1="34" y1="56" x2="34" y2="146" stroke="#CFE0FF" stroke-width="2" stroke-dasharray="5 6"/>
+  <line x1="34" y1="102" x2="166" y2="102" stroke="#CFE0FF" stroke-width="2" stroke-dasharray="5 6"/>
+  <line x1="34" y1="146" x2="166" y2="146" stroke="#FFB3B3" stroke-width="2.6"/>
+  <g class="stroke-set" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="s1" d="M132,58 q-44,-10 -46,22 q0,20 26,22 q30,2 30,24 q-2,26 -44,18" stroke="${P.blue}" stroke-width="15"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M158,96 q-16,-6 -18,12 q0,12 12,12 q16,0 16,14 q-2,16 -18,12" stroke="${P.coral}" stroke-width="9"/>
+  </g>
+`);
+
+ART.letterA = S(`${DEFS}
+  <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
+  <rect x="14" y="20" width="172" height="160" rx="22" fill="#fff" stroke="${P.ink}" stroke-width="3"/>
+  <line x1="34" y1="56" x2="34" y2="146" stroke="#CFE0FF" stroke-width="2" stroke-dasharray="5 6"/>
+  <line x1="34" y1="102" x2="166" y2="102" stroke="#CFE0FF" stroke-width="2" stroke-dasharray="5 6"/>
+  <line x1="34" y1="146" x2="166" y2="146" stroke="#FFB3B3" stroke-width="2.6"/>
+  <g class="stroke-set" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="s1" d="M56,146 L88,58" stroke="${P.blue}" stroke-width="15"/>
+    <path class="s2" d="M88,58 L120,146" stroke="${P.blue}" stroke-width="15"/>
+    <path class="s3" d="M68,112 h40" stroke="${P.coral}" stroke-width="12"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="150" cy="118" r="17" stroke="${P.coral}" stroke-width="10"/>
+    <path d="M167,101 v45" stroke="${P.coral}" stroke-width="10"/>
+  </g>
+`);

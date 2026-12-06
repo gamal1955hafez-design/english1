@@ -555,6 +555,7 @@ const LESSONS = {
   u3l2: {
     id: "u3l2", unit: 3, n: 2, kind: "phonics", color: "mint",
     en: "Phonics · Nn & Pp", ar: "الصوتيات · حرفا Nn و Pp", icon: "letterN",
+    letter: { up: "N", low: "n", sound: "/n/" },
     goals: [
       "أسمع صوت /n/ وأربطه بحرف Nn.",
       "أسمع صوت /p/ وأربطه بحرف Pp.",
@@ -681,6 +682,7 @@ const LESSONS = {
   u3l4: {
     id: "u3l4", unit: 3, n: 4, kind: "phonics", color: "purple",
     en: "Phonics · Hh & Dd", ar: "الصوتيات · حرفا Hh و Dd", icon: "letterH",
+    letter: { up: "H", low: "h", sound: "/h/" },
     goals: [
       "أسمع صوت /h/ وأربطه بحرف Hh.",
       "أسمع صوت /d/ وأربطه بحرف Dd.",
@@ -809,6 +811,7 @@ const LESSONS = {
   u4l2: {
     id: "u4l2", unit: 4, n: 2, kind: "phonics", color: "mint",
     en: "Phonics · Rr & Kk", ar: "الصوتيات · حرفا Rr و Kk", icon: "letterR",
+    letter: { up: "R", low: "r", sound: "/r/" },
     goals: [
       "أسمع صوت /r/ وأربطه بحرف Rr.",
       "أسمع صوت /k/ وأربطه بحرف Kk.",
@@ -1062,6 +1065,7 @@ const LESSONS = {
   u5l2: {
     id: "u5l2", unit: 5, n: 2, kind: "phonics", color: "mint",
     en: "Phonics · Ee & Cc", ar: "الصوتيات · حرفا Ee و Cc", icon: "letterE",
+    letter: { up: "E", low: "e", sound: "/e/" },
     goals: [
       "أسمع صوت /e/ وأربطه بحرف Ee.",
       "أسمع صوت /k/ وأربطه بحرف Cc.",
@@ -1318,6 +1322,7 @@ const LESSONS = {
   u6l2: {
     id: "u6l2", unit: 6, n: 2, kind: "phonics", color: "mint",
     en: "Phonics · Bb & Ll", ar: "الصوتيات · حرفا Bb و Ll", icon: "letterB",
+    letter: { up: "B", low: "b", sound: "/b/" },
     goals: [
       "أسمع صوت Bb في أول الكلمة.",
       "أسمع صوت Ll في أول الكلمة.",
@@ -1440,6 +1445,7 @@ const LESSONS = {
   u6l4: {
     id: "u6l4", unit: 6, n: 4, kind: "phonics", color: "coral",
     en: "Phonics · Uu & Jj", ar: "الصوتيات · حرفا Uu و Jj", icon: "letterU",
+    letter: { up: "U", low: "u", sound: "/ʌ/" },
     goals: [
       "أسمع صوت Uu في أول الكلمة.",
       "أسمع صوت Jj في أول الكلمة.",

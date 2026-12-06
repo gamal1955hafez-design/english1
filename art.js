@@ -343,14 +343,24 @@ ART.goodbye = S(`${DEFS}
 
 ART.shakeHands = S(`${DEFS}
   <rect x="0" y="0" width="200" height="200" fill="url(#skyG)"/>
-  <path d="M0,170 q100,-14 200,0 l0,30 l-200,0 z" fill="#BFE8B0"/>
-  ${kid({ ...MAYA, x: 74, y: 176, s: .95, pose: "out", mouth: "open" })}
-  ${kid({ ...HANA, x: 126, y: 176, s: .95, pose: "out", mouth: "open" })}
-  <g>
-    <rect x="88" y="103" width="24" height="14" rx="7" fill="${P.skinA}" stroke="${P.ink}" stroke-width="2.4"/>
-    <path d="M94,104 v12 M100,104 v12 M106,104 v12" stroke="${P.ink}" stroke-width="1.3" opacity=".45"/>
+  <path d="M0,168 q100,-14 200,0 l0,32 l-200,0 z" fill="#BFE8B0"/>
+  <g transform="translate(100,110)">
+    <path d="M-92,62 L-40,16" stroke="${P.ink}" stroke-width="34" stroke-linecap="round" fill="none"/>
+    <path d="M-92,62 L-40,16" stroke="${P.coral}" stroke-width="27" stroke-linecap="round" fill="none"/>
+    <path d="M92,62 L40,16" stroke="${P.ink}" stroke-width="34" stroke-linecap="round" fill="none"/>
+    <path d="M92,62 L40,16" stroke="${P.teal}" stroke-width="27" stroke-linecap="round" fill="none"/>
+    <rect x="-40" y="-14" width="80" height="36" rx="18" fill="${P.skinA}" stroke="${P.ink}" stroke-width="3.6"/>
+    <rect x="-34" y="-11" width="12" height="30" rx="6" fill="${P.skinB}" stroke="${P.ink}" stroke-width="2.6"/>
+    <rect x="-19" y="-11" width="12" height="30" rx="6" fill="${P.skinB}" stroke="${P.ink}" stroke-width="2.6"/>
+    <rect x="-4" y="-11" width="12" height="30" rx="6" fill="${P.skinB}" stroke="${P.ink}" stroke-width="2.6"/>
+    <rect x="11" y="-11" width="12" height="30" rx="6" fill="${P.skinB}" stroke="${P.ink}" stroke-width="2.6"/>
+    <ellipse cx="-14" cy="-15" rx="14" ry="8" fill="${P.skinA}" stroke="${P.ink}" stroke-width="3.2"/>
+    <path d="M-46,-40 q8,-10 18,-8 M46,-40 q-8,-10 -18,-8" stroke="${P.sun}" stroke-width="4.4" fill="none" stroke-linecap="round"/>
   </g>
-  <path d="M78,74 q-9,-11 -5,-20 M122,74 q9,-11 5,-20" stroke="${P.sun}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g transform="translate(0,26) scale(.5)">
+    ${kid({ ...MAYA, x: 58, y: 168, s: 1, pose: "down", mouth: "open" })}
+    ${kid({ ...HANA, x: 342, y: 168, s: 1, pose: "down", mouth: "open" })}
+  </g>
 `);
 
 ART.play = S(`${DEFS}
@@ -375,9 +385,12 @@ ART.friends = S(`${DEFS}
 ART.teacher = S(`${DEFS}
   <rect x="0" y="0" width="200" height="200" fill="#FFF6E4"/>
   <rect x="0" y="158" width="200" height="42" fill="#E8D3AE"/>
-  <rect x="120" y="18" width="70" height="86" rx="6" fill="#2F7D5A" stroke="${P.ink}" stroke-width="3"/>
-  <text x="134" y="60" font-family="Baloo Bhaijaan 2, Nunito, sans-serif" font-size="24" font-weight="800" fill="#EAF7EE">ABC</text>
-  ${kid({ ...TEACHER, x: 80, y: 182, s: 1.05, pose: "point" })}
+  <g opacity=".9">
+    <rect x="126" y="20" width="58" height="44" rx="5" fill="#2F7D5A" stroke="${P.ink}" stroke-width="2.6"/>
+    <path d="M136,34 h14 M136,44 h24 M136,54 h18" stroke="#EAF7EE" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  ${kid({ ...TEACHER, x: 84, y: 188, s: 1.18, pose: "point" })}
+  <path d="M104,96 l26,-14" stroke="${P.wood}" stroke-width="3.4" stroke-linecap="round"/>
 `);
 
 ART.board = S(`${DEFS}

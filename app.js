@@ -169,6 +169,7 @@ function footer() {
   return `<div class="footer">
     <div class="name">${esc(APP.author)}</div>
     <div class="sub">${esc(APP.ar)} · ${esc(APP.term)}</div>
+    <a class="tel" href="tel:${esc(APP.phone)}" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#3573BE;text-decoration:none">للتواصل: ${esc(APP.phone)}</a>
   </div>`;
 }
 

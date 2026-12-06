@@ -25,8 +25,11 @@ const UNITS = [
     en: "The Garden of Colors and Shapes", ar: "حديقة الألوان والأشكال",
     lessons: ["u2l1", "u2l2", "u2l3", "u2l4"]
   },
-  { n: 3, ready: false, color: "sun", icon: "friends",
-    en: "I Love My Family", ar: "أحب عائلتي" },
+  {
+    n: 3, ready: true, color: "sun", icon: "friends",
+    en: "I Love My Family", ar: "أحب عائلتي",
+    lessons: ["u3l1", "u3l2", "u3l3", "u3l4"]
+  },
   { n: 4, ready: false, color: "purple", icon: "ill",
     en: "My Body and My Senses", ar: "جسمي وحواسي" },
   { n: 5, ready: false, color: "green", icon: "tiger",
@@ -472,6 +475,262 @@ const LESSONS = {
       { type: "letter", prompt: "أي كلمة تبدأ بحرف Aa؟", options: ["apple", "sun"], ans: 0 }
     ]
   },
+
+  /* ======================= UNIT 3 · LESSON 1 ======================= */
+  u3l1: {
+    id: "u3l1", unit: 3, n: 1, kind: "talk", color: "sun",
+    en: "My Family", ar: "عائلتي", icon: "family",
+    goals: [
+      "أسمّي أفراد عائلتي بالإنجليزية.",
+      "أسأل: Who's this? وأجيب: This is my father.",
+      "أعرف معاني: father · mother · sister · brother · grandmother · grandfather"
+    ],
+    dialog: [
+      { who: "Maya", en: "Look! This is my family.", ar: "انظري! هذه عائلتي." },
+      { who: "Hana", en: "Who's this?", ar: "من هذا؟" },
+      { who: "Maya", en: "This is my father.", ar: "هذا أبي." },
+      { who: "Hana", en: "And who's this?", ar: "ومن هذه؟" },
+      { who: "Maya", en: "This is my mother.", ar: "هذه أمي." },
+      { who: "Hana", en: "Is this your sister?", ar: "هل هذه أختك؟" },
+      { who: "Maya", en: "Yes! This is my sister, and this is my brother.", ar: "نعم! هذه أختي، وهذا أخي." },
+      { who: "Hana", en: "And who's this?", ar: "ومن هذه؟" },
+      { who: "Maya", en: "This is my grandmother, and this is my grandfather.", ar: "هذه جدتي، وهذا جدي." },
+      { who: "Hana", en: "I love my family!", ar: "أنا أحب عائلتي!" }
+    ],
+    vocab: [
+      { w: "father", syl: ["fa", "ther"], ar: "أب", art: "father" },
+      { w: "mother", syl: ["mo", "ther"], ar: "أم", art: "mother" },
+      { w: "sister", syl: ["sis", "ter"], ar: "أخت", art: "sister" },
+      { w: "brother", syl: ["bro", "ther"], ar: "أخ", art: "brother" },
+      { w: "grandmother", syl: ["grand", "mo", "ther"], ar: "جدة", art: "grandmother" },
+      { w: "grandfather", syl: ["grand", "fa", "ther"], ar: "جد", art: "grandfather" }
+    ],
+    phrases: [
+      { en: "Who's this?", ar: "من هذا؟" },
+      { en: "This is my father.", ar: "هذا أبي." },
+      { en: "I have one brother.", ar: "عندي أخ واحد." }
+    ],
+    video: [
+      { art: "family", cap: "This is my family.", ar: "هذه عائلتي.",
+        say: [{ t: "This is my family.", lang: "en", rate: .85 }, { t: "هذه عائلتي", lang: "ar" }], hold: 5200 },
+      { art: "father", cap: "This is my father.", ar: "هذا أبي.",
+        say: [{ t: "This is my father.", lang: "en", rate: .85 }, { t: "هذا أبي", lang: "ar" }], hold: 4800 },
+      { art: "mother", cap: "This is my mother.", ar: "هذه أمي.",
+        say: [{ t: "This is my mother.", lang: "en", rate: .85 }, { t: "هذه أمي", lang: "ar" }], hold: 4800 },
+      { art: "sister", cap: "This is my sister.", ar: "هذه أختي.",
+        say: [{ t: "This is my sister.", lang: "en", rate: .85 }, { t: "هذه أختي", lang: "ar" }], hold: 4800 },
+      { art: "brother", cap: "This is my brother.", ar: "هذا أخي.",
+        say: [{ t: "This is my brother.", lang: "en", rate: .85 }, { t: "هذا أخي", lang: "ar" }], hold: 4800 },
+      { art: "grandmother", cap: "This is my grandmother.", ar: "هذه جدتي.",
+        say: [{ t: "This is my grandmother.", lang: "en", rate: .85 }, { t: "هذه جدتي", lang: "ar" }], hold: 5200 },
+      { art: "grandfather", cap: "This is my grandfather.", ar: "هذا جدي.",
+        say: [{ t: "This is my grandfather.", lang: "en", rate: .85 }, { t: "هذا جدي", lang: "ar" }], hold: 5200 },
+      { art: "family", cap: "I love my family!", ar: "أحب عائلتي!",
+        say: [{ t: "I love my family!", lang: "en", rate: .85 }, { t: "أحب عائلتي", lang: "ar" }], hold: 4800 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "father", say: "father", options: ["father", "mother"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "mother", say: "mother", options: ["sister", "mother"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "sister", label: "sister", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "brother", label: "sister", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "grandmother", w: "grandmother" }, { art: "grandfather", w: "grandfather" }, { art: "mother", w: "mother" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "father", word: "father", idx: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "grandmother", say: "grandmother", options: ["grandfather", "grandmother"], ans: 1 },
+      { type: "reply", say: "Who's this?", prompt: "اسمع السؤال واختر الإجابة", options: ["This is my sister.", "Goodbye!", "I see five trees."], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "This is my mother." }
+    ]
+  },
+
+  /* ======================= UNIT 3 · LESSON 2 ======================= */
+  u3l2: {
+    id: "u3l2", unit: 3, n: 2, kind: "phonics", color: "mint",
+    en: "Phonics · Nn & Pp", ar: "الصوتيات · حرفا Nn و Pp", icon: "letterN",
+    goals: [
+      "أسمع صوت /n/ وأربطه بحرف Nn.",
+      "أسمع صوت /p/ وأربطه بحرف Pp.",
+      "أعرف معاني: nose · neck · net · pencil · pizza · panda"
+    ],
+    dialog: [
+      { who: "Maya", en: "Listen! /n/ /n/ nose.", ar: "اسمعي! ن ن nose." },
+      { who: "Hana", en: "/n/ nose!", ar: "ن nose!" },
+      { who: "Maya", en: "/n/ neck, /n/ net.", ar: "ن neck، ن net." },
+      { who: "Hana", en: "Nn is for nose and net.", ar: "حرف Nn لكلمتي nose و net." },
+      { who: "Maya", en: "Now listen: /p/ /p/ pencil.", ar: "والآن اسمعي: ب pencil." },
+      { who: "Hana", en: "/p/ pizza, /p/ panda.", ar: "ب pizza، ب panda." },
+      { who: "Maya", en: "Pp is for pencil and pizza.", ar: "حرف Pp لكلمتي pencil و pizza." },
+      { who: "Hana", en: "I can hear /n/ and /p/!", ar: "أستطيع أن أسمع صوتي /n/ و /p/!" }
+    ],
+    vocab: [
+      { w: "nose", syl: ["nose"], ar: "أنف", art: "nose" },
+      { w: "neck", syl: ["neck"], ar: "رقبة", art: "neck" },
+      { w: "net", syl: ["net"], ar: "شبكة", art: "net" },
+      { w: "pencil", syl: ["pen", "cil"], ar: "قلم رصاص", art: "pencil" },
+      { w: "pizza", syl: ["piz", "za"], ar: "بيتزا", art: "pizza" },
+      { w: "panda", syl: ["pan", "da"], ar: "باندا", art: "panda" }
+    ],
+    phrases: [
+      { en: "Nn is for nose.", ar: "حرف Nn لكلمة nose." },
+      { en: "Pp is for panda.", ar: "حرف Pp لكلمة panda." },
+      { en: "Listen to the sound.", ar: "اسمع الصوت." }
+    ],
+    video: [
+      { art: "letterN", cap: "This is letter Nn.", ar: "هذا حرف Nn.",
+        say: [{ t: "Letter N. Nn.", lang: "en", rate: .85 }, { t: "حرف Nn", lang: "ar" }], hold: 4800 },
+      { art: "nose", cap: "/n/ /n/ nose.", ar: "ن nose.",
+        say: [{ t: "Nose.", lang: "en", rate: .8 }, { t: "أنف", lang: "ar" }], hold: 4200 },
+      { art: "neck", cap: "/n/ /n/ neck.", ar: "ن neck.",
+        say: [{ t: "Neck.", lang: "en", rate: .8 }, { t: "رقبة", lang: "ar" }], hold: 4200 },
+      { art: "net", cap: "/n/ /n/ net.", ar: "ن net.",
+        say: [{ t: "Net.", lang: "en", rate: .8 }, { t: "شبكة", lang: "ar" }], hold: 4200 },
+      { art: "letterP", cap: "This is letter Pp.", ar: "هذا حرف Pp.",
+        say: [{ t: "Letter P. Pp.", lang: "en", rate: .85 }, { t: "حرف Pp", lang: "ar" }], hold: 4800 },
+      { art: "pencil", cap: "/p/ /p/ pencil.", ar: "ب pencil.",
+        say: [{ t: "Pencil.", lang: "en", rate: .8 }, { t: "قلم رصاص", lang: "ar" }], hold: 4400 },
+      { art: "pizza", cap: "/p/ /p/ pizza.", ar: "ب pizza.",
+        say: [{ t: "Pizza.", lang: "en", rate: .8 }, { t: "بيتزا", lang: "ar" }], hold: 4200 },
+      { art: "panda", cap: "/p/ /p/ panda.", ar: "ب panda.",
+        say: [{ t: "Panda.", lang: "en", rate: .8 }, { t: "باندا", lang: "ar" }], hold: 4200 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "nose", say: "nose", options: ["nose", "neck"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "panda", say: "panda", options: ["pizza", "panda"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "net", label: "net", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "pencil", label: "panda", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "net", w: "net" }, { art: "nose", w: "nose" }, { art: "pizza", w: "pizza" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "neck", word: "neck", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Nn؟", options: ["nose", "panda"], ans: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Pp؟", options: ["net", "pizza"], ans: 1 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "Pp is for panda." }
+    ]
+  },
+
+  /* ======================= UNIT 3 · LESSON 3 ======================= */
+  u3l3: {
+    id: "u3l3", unit: 3, n: 3, kind: "numbers", color: "blue",
+    en: "Numbers 1 to 5", ar: "الأعداد من 1 إلى 5", icon: "count3",
+    goals: [
+      "أعدّ الأشياء من 1 إلى 5 بالإنجليزية.",
+      "أسأل: How many birds? وأجيب: There are 3 birds.",
+      "أقول: I have 2 sisters."
+    ],
+    dialog: [
+      { who: "Maya", en: "Look at my garden! How many birds?", ar: "انظري إلى حديقتي! كم عصفورًا؟" },
+      { who: "Hana", en: "There are 3 birds.", ar: "هناك 3 عصافير." },
+      { who: "Maya", en: "How many butterflies?", ar: "وكم فراشة؟" },
+      { who: "Hana", en: "There is 1 butterfly.", ar: "هناك فراشة واحدة." },
+      { who: "Maya", en: "I see 5 trees.", ar: "أرى 5 أشجار." },
+      { who: "Hana", en: "I have 1 brother and 2 sisters.", ar: "عندي أخ واحد وأختان." },
+      { who: "Maya", en: "How many flowers?", ar: "وكم زهرة؟" },
+      { who: "Hana", en: "There are 4 flowers!", ar: "هناك 4 زهور!" }
+    ],
+    vocab: [
+      { w: "one", syl: ["one"], ar: "واحد", art: "count1" },
+      { w: "two", syl: ["two"], ar: "اثنان", art: "count2" },
+      { w: "three", syl: ["three"], ar: "ثلاثة", art: "count3" },
+      { w: "four", syl: ["four"], ar: "أربعة", art: "count4" },
+      { w: "five", syl: ["five"], ar: "خمسة", art: "count5" }
+    ],
+    phrases: [
+      { en: "How many birds?", ar: "كم عصفورًا؟" },
+      { en: "There are 3 birds.", ar: "هناك 3 عصافير." },
+      { en: "I have 2 sisters.", ar: "عندي أختان." }
+    ],
+    video: [
+      { art: "count1", cap: "One apple.", ar: "تفاحة واحدة.",
+        say: [{ t: "One apple.", lang: "en", rate: .85 }, { t: "تفاحة واحدة", lang: "ar" }], hold: 4200 },
+      { art: "count2", cap: "Two apples.", ar: "تفاحتان.",
+        say: [{ t: "Two apples.", lang: "en", rate: .85 }, { t: "تفاحتان", lang: "ar" }], hold: 4200 },
+      { art: "count3", cap: "Three apples.", ar: "ثلاث تفاحات.",
+        say: [{ t: "Three apples.", lang: "en", rate: .85 }, { t: "ثلاث تفاحات", lang: "ar" }], hold: 4400 },
+      { art: "count4", cap: "Four apples.", ar: "أربع تفاحات.",
+        say: [{ t: "Four apples.", lang: "en", rate: .85 }, { t: "أربع تفاحات", lang: "ar" }], hold: 4400 },
+      { art: "count5", cap: "Five apples.", ar: "خمس تفاحات.",
+        say: [{ t: "Five apples.", lang: "en", rate: .85 }, { t: "خمس تفاحات", lang: "ar" }], hold: 4400 },
+      { art: "bird", cap: "How many birds? There are 3 birds.", ar: "كم عصفورًا؟ هناك 3 عصافير.",
+        say: [{ t: "How many birds? There are three birds.", lang: "en", rate: .85 }, { t: "كم عصفورًا؟ هناك ثلاثة عصافير", lang: "ar" }], hold: 6000 },
+      { art: "flower", cap: "How many flowers? There are 4 flowers.", ar: "كم زهرة؟ هناك 4 زهور.",
+        say: [{ t: "How many flowers? There are four flowers.", lang: "en", rate: .85 }, { t: "كم زهرة؟ هناك أربع زهور", lang: "ar" }], hold: 6000 },
+      { art: "sister", cap: "I have 2 sisters.", ar: "عندي أختان.",
+        say: [{ t: "I have two sisters.", lang: "en", rate: .85 }, { t: "عندي أختان", lang: "ar" }], hold: 4800 }
+    ],
+    quiz: [
+      { type: "count", prompt: "عُدّ العصافير واختر الرقم", art: "bird", n: 3 },
+      { type: "count", prompt: "عُدّ التفاحات واختر الرقم", art: "apple", n: 5 },
+      { type: "count", prompt: "عُدّ النجوم واختر الرقم", art: "star", n: 2 },
+      { type: "listenWord", prompt: "اسمع واختر الرقم", pic: "count4", say: "four", options: ["four", "two"], ans: 0 },
+      { type: "count", prompt: "عُدّ الزهور واختر الرقم", art: "flower", n: 4 },
+      { type: "count", prompt: "عُدّ الفراشات واختر الرقم", art: "butterfly", n: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "count2", label: "two", ans: true },
+      { type: "reply", say: "How many birds?", prompt: "اسمع السؤال واختر الإجابة", options: ["There are 3 birds.", "This is my father.", "Goodbye!"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "There are four flowers." }
+    ]
+  },
+
+  /* ======================= UNIT 3 · LESSON 4 ======================= */
+  u3l4: {
+    id: "u3l4", unit: 3, n: 4, kind: "phonics", color: "purple",
+    en: "Phonics · Hh & Dd", ar: "الصوتيات · حرفا Hh و Dd", icon: "letterH",
+    goals: [
+      "أسمع صوت /h/ وأربطه بحرف Hh.",
+      "أسمع صوت /d/ وأربطه بحرف Dd.",
+      "أعرف معاني: hat · hair · horse · door · dog · drum"
+    ],
+    dialog: [
+      { who: "Maya", en: "Listen: /h/ /h/ hat.", ar: "اسمعي: ه hat." },
+      { who: "Hana", en: "/h/ hair, /h/ horse.", ar: "ه hair، ه horse." },
+      { who: "Maya", en: "Hh is for hat and horse.", ar: "حرف Hh لكلمتي hat و horse." },
+      { who: "Hana", en: "Now listen: /d/ /d/ door.", ar: "والآن اسمعي: د door." },
+      { who: "Maya", en: "/d/ dog, /d/ drum.", ar: "د dog، د drum." },
+      { who: "Hana", en: "Dd is for dog and drum.", ar: "حرف Dd لكلمتي dog و drum." },
+      { who: "Maya", en: "Listen: hat, horse, dog, drum!", ar: "اسمعي: hat، horse، dog، drum!" },
+      { who: "Hana", en: "I can hear /h/ and /d/!", ar: "أستطيع أن أسمع صوتي /h/ و /d/!" }
+    ],
+    vocab: [
+      { w: "hat", syl: ["hat"], ar: "قبعة", art: "hat" },
+      { w: "hair", syl: ["hair"], ar: "شعر", art: "hair" },
+      { w: "horse", syl: ["horse"], ar: "حصان", art: "horse" },
+      { w: "door", syl: ["door"], ar: "باب", art: "door" },
+      { w: "dog", syl: ["dog"], ar: "كلب", art: "dog" },
+      { w: "drum", syl: ["drum"], ar: "طبل", art: "drum" }
+    ],
+    phrases: [
+      { en: "Hh is for hat.", ar: "حرف Hh لكلمة hat." },
+      { en: "Dd is for drum.", ar: "حرف Dd لكلمة drum." },
+      { en: "I can hear /h/ and /d/.", ar: "أسمع صوتي /h/ و /d/." }
+    ],
+    video: [
+      { art: "letterH", cap: "This is letter Hh.", ar: "هذا حرف Hh.",
+        say: [{ t: "Letter H. Hh.", lang: "en", rate: .85 }, { t: "حرف Hh", lang: "ar" }], hold: 4800 },
+      { art: "hat", cap: "/h/ /h/ hat.", ar: "ه hat.",
+        say: [{ t: "Hat.", lang: "en", rate: .8 }, { t: "قبعة", lang: "ar" }], hold: 4200 },
+      { art: "hair", cap: "/h/ /h/ hair.", ar: "ه hair.",
+        say: [{ t: "Hair.", lang: "en", rate: .8 }, { t: "شعر", lang: "ar" }], hold: 4200 },
+      { art: "horse", cap: "/h/ /h/ horse.", ar: "ه horse.",
+        say: [{ t: "Horse.", lang: "en", rate: .8 }, { t: "حصان", lang: "ar" }], hold: 4400 },
+      { art: "letterD", cap: "This is letter Dd.", ar: "هذا حرف Dd.",
+        say: [{ t: "Letter D. Dd.", lang: "en", rate: .85 }, { t: "حرف Dd", lang: "ar" }], hold: 4800 },
+      { art: "door", cap: "/d/ /d/ door.", ar: "د door.",
+        say: [{ t: "Door.", lang: "en", rate: .8 }, { t: "باب", lang: "ar" }], hold: 4200 },
+      { art: "dog", cap: "/d/ /d/ dog.", ar: "د dog.",
+        say: [{ t: "Dog.", lang: "en", rate: .8 }, { t: "كلب", lang: "ar" }], hold: 4200 },
+      { art: "drum", cap: "/d/ /d/ drum.", ar: "د drum.",
+        say: [{ t: "Drum.", lang: "en", rate: .8 }, { t: "طبل", lang: "ar" }], hold: 4200 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "horse", say: "horse", options: ["horse", "hair"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "drum", say: "drum", options: ["door", "drum"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "hat", label: "hat", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "dog", label: "drum", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "door", w: "door" }, { art: "dog", w: "dog" }, { art: "horse", w: "horse" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "hat", word: "hat", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Hh؟", options: ["horse", "door"], ans: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Dd؟", options: ["hair", "drum"], ans: 1 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "Dd is for dog." }
+    ]
+  },
 };
 
 
@@ -523,5 +782,29 @@ const UNITTESTS = {
       { type: "letter", prompt: "أي كلمة تبدأ بحرف Ss؟", options: ["sun", "apple"], ans: 0 },
       { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The sky is blue." }
     ]
-  }
+  },
+
+  3: {
+    id: "u3test", unit: 3, n: 5, isTest: true,
+    en: "Unit 3 Test", ar: "اختبار الوحدة الثالثة",
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "father", say: "father", options: ["father", "brother"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "horse", say: "horse", options: ["hair", "horse"], ans: 1 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "grandmother", say: "grandmother", options: ["grandmother", "grandfather"], ans: 0 },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "mother", w: "mother" }, { art: "hat", w: "hat" }, { art: "dog", w: "dog" } ] },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "sister", label: "sister", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "pizza", label: "panda", ans: false },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "drum", label: "drum", ans: true },
+      { type: "count", prompt: "عُدّ التفاحات واختر الرقم", art: "apple", n: 4 },
+      { type: "count", prompt: "عُدّ العصافير واختر الرقم", art: "bird", n: 2 },
+      { type: "count", prompt: "عُدّ الزهور واختر الرقم", art: "flower", n: 5 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "father", word: "father", idx: 3 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "pizza", word: "pizza", idx: 2 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "horse", word: "horse", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Pp؟", options: ["panda", "net"], ans: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Dd؟", options: ["hair", "drum"], ans: 1 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "This is my family." }
+    ]
+  },
 };

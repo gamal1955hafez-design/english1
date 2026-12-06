@@ -4,8 +4,8 @@
    ============================================================ */
 
 const APP = {
-  author: "إعداد مستر سامح زين العابدين عبد العزيز الحلواني",
-  credit: "إعداد مستر سامح زين العابدين عبد العزيز الحلواني",
+  author: "Mr. Sameh Zain El-Abedin Abdel Aziz El-Halawany",
+  credit: "Mr. Sameh Zain El-Abedin Abdel Aziz El-Halawany",
   phone: "01005878067",
   en: "English for Grade 1",
   ar: "الصف الأول الابتدائي",
@@ -20,8 +20,11 @@ const UNITS = [
     en: "Welcome to My School", ar: "مرحبًا بمدرستي",
     lessons: ["u1l1", "u1l2", "u1l3", "u1l4"]
   },
-  { n: 2, ready: false, color: "mint", icon: "tree",
-    en: "The Garden of Colors and Shapes", ar: "حديقة الألوان والأشكال" },
+  {
+    n: 2, ready: true, color: "mint", icon: "garden",
+    en: "The Garden of Colors and Shapes", ar: "حديقة الألوان والأشكال",
+    lessons: ["u2l1", "u2l2", "u2l3", "u2l4"]
+  },
   { n: 3, ready: false, color: "sun", icon: "friends",
     en: "I Love My Family", ar: "أحب عائلتي" },
   { n: 4, ready: false, color: "purple", icon: "ill",
@@ -249,12 +252,232 @@ const LESSONS = {
       { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "in", label: "in", ans: true },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "ill", say: "ill", options: ["ill", "in"], ans: 0 }
     ]
-  }
+  },
+
+  /* ======================= UNIT 2 · LESSON 1 ======================= */
+  u2l1: {
+    id: "u2l1", unit: 2, n: 1, kind: "talk", color: "mint",
+    en: "In the Garden", ar: "في الحديقة", icon: "garden",
+    goals: [
+      "أسمّي ما أراه في الحديقة بالإنجليزية.",
+      "أسأل: What's this? وأجيب: This is a …",
+      "أعرف معاني: sky · bird · butterfly · flower · grass"
+    ],
+    dialog: [
+      { who: "Maya", en: "Look! This is my garden.", ar: "انظري! هذه حديقتي." },
+      { who: "Hana", en: "Wow! The sky is blue.", ar: "واو! السماء زرقاء." },
+      { who: "Maya", en: "What's this?", ar: "ما هذا؟" },
+      { who: "Hana", en: "This is a bird.", ar: "هذا عصفور." },
+      { who: "Maya", en: "Look at the butterfly!", ar: "انظري إلى الفراشة!" },
+      { who: "Hana", en: "The butterfly is flying.", ar: "الفراشة تطير." },
+      { who: "Maya", en: "And this is a red flower.", ar: "وهذه زهرة حمراء." },
+      { who: "Hana", en: "I love the garden!", ar: "أحب الحديقة!" }
+    ],
+    vocab: [
+      { w: "sky", syl: ["sky"], ar: "سماء", art: "sky" },
+      { w: "bird", syl: ["bird"], ar: "عصفور", art: "bird" },
+      { w: "butterfly", syl: ["but", "ter", "fly"], ar: "فراشة", art: "butterfly" },
+      { w: "flower", syl: ["flow", "er"], ar: "زهرة", art: "flower" },
+      { w: "grass", syl: ["grass"], ar: "عشب", art: "grass" }
+    ],
+    phrases: [
+      { en: "What's this?", ar: "ما هذا؟" },
+      { en: "This is a bird.", ar: "هذا عصفور." },
+      { en: "The butterfly is flying.", ar: "الفراشة تطير." }
+    ],
+    video: [
+      { art: "garden", cap: "This is my garden.", ar: "هذه حديقتي.",
+        say: [{ t: "This is my garden.", lang: "en", rate: .85 }, { t: "هذه حديقتي", lang: "ar" }], hold: 5200 },
+      { art: "sky", cap: "The sky is blue.", ar: "السماء زرقاء.",
+        say: [{ t: "The sky is blue.", lang: "en", rate: .85 }, { t: "السماء زرقاء", lang: "ar" }], hold: 4800 },
+      { art: "bird", cap: "What's this? This is a bird.", ar: "ما هذا؟ هذا عصفور.",
+        say: [{ t: "What's this? This is a bird.", lang: "en", rate: .85 }, { t: "ما هذا؟ هذا عصفور", lang: "ar" }], hold: 6000 },
+      { art: "butterfly", cap: "Look at the butterfly!", ar: "انظري إلى الفراشة!",
+        say: [{ t: "Look at the butterfly!", lang: "en", rate: .85 }, { t: "انظري إلى الفراشة", lang: "ar" }], hold: 5200 },
+      { art: "butterfly", cap: "The butterfly is flying.", ar: "الفراشة تطير.",
+        say: [{ t: "The butterfly is flying.", lang: "en", rate: .85 }, { t: "الفراشة تطير", lang: "ar" }], hold: 5200 },
+      { art: "flower", cap: "This is a red flower.", ar: "هذه زهرة حمراء.",
+        say: [{ t: "This is a red flower.", lang: "en", rate: .85 }, { t: "هذه زهرة حمراء", lang: "ar" }], hold: 5200 },
+      { art: "grass", cap: "The grass is green.", ar: "العشب أخضر.",
+        say: [{ t: "The grass is green.", lang: "en", rate: .85 }, { t: "العشب أخضر", lang: "ar" }], hold: 4800 },
+      { art: "garden", cap: "I love the garden!", ar: "أحب الحديقة!",
+        say: [{ t: "I love the garden!", lang: "en", rate: .85 }, { t: "أحب الحديقة", lang: "ar" }], hold: 4800 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "bird", say: "bird", options: ["bird", "butterfly"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "flower", say: "flower", options: ["grass", "flower"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "sky", label: "sky", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "bird", label: "flower", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "butterfly", w: "butterfly" }, { art: "sky", w: "sky" }, { art: "grass", w: "grass" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "flower", word: "flower", idx: 0 },
+      { type: "reply", say: "What's this?", prompt: "اسمع السؤال واختر الإجابة", options: ["This is a bird.", "Goodbye!", "Sit down."], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The butterfly is flying." }
+    ]
+  },
+
+  /* ======================= UNIT 2 · LESSON 2 ======================= */
+  u2l2: {
+    id: "u2l2", unit: 2, n: 2, kind: "phonics", color: "sun",
+    en: "Phonics · Ss", ar: "الصوتيات · حرف Ss", icon: "letterS",
+    letter: { up: "S", low: "s", sound: "/s/" },
+    goals: [
+      "أعرف شكل الحرف Ss وصوته /s/.",
+      "أقرأ كلمات تبدأ بـ Ss: sun · star · snake · sky · spoon",
+      "أكتب الحرف Ss."
+    ],
+    vocab: [
+      { w: "sun", syl: ["sun"], ar: "شمس", art: "sun" },
+      { w: "star", syl: ["star"], ar: "نجمة", art: "star" },
+      { w: "snake", syl: ["snake"], ar: "ثعبان", art: "snake" },
+      { w: "sky", syl: ["sky"], ar: "سماء", art: "sky" },
+      { w: "spoon", syl: ["spoon"], ar: "ملعقة", art: "spoon" }
+    ],
+    video: [
+      { art: "letterS", cap: "This is the letter S.", ar: "هذا حرف S.",
+        say: [{ t: "This is the letter S.", lang: "en", rate: .85 }, { t: "هذا حرف S", lang: "ar" }], hold: 5000 },
+      { art: "letterS", cap: "S says /s/.", ar: "حرف S ينطق /s/.",
+        say: [{ t: "S says ssss.", lang: "en", rate: .8 }, { t: "حرف S ينطق سسس", lang: "ar" }], hold: 5000 },
+      { art: "sun", cap: "Sun. Sun starts with S.", ar: "شمس. تبدأ بـ S.",
+        say: [{ t: "Sun. Sun starts with S.", lang: "en", rate: .82 }, { t: "شمس، تبدأ بحرف S", lang: "ar" }], hold: 5600 },
+      { art: "star", cap: "Star. Star starts with S.", ar: "نجمة. تبدأ بـ S.",
+        say: [{ t: "Star. Star starts with S.", lang: "en", rate: .82 }, { t: "نجمة، تبدأ بحرف S", lang: "ar" }], hold: 5600 },
+      { art: "snake", cap: "Snake. Snake starts with S.", ar: "ثعبان. يبدأ بـ S.",
+        say: [{ t: "Snake. Snake starts with S.", lang: "en", rate: .82 }, { t: "ثعبان، يبدأ بحرف S", lang: "ar" }], hold: 5600 },
+      { art: "spoon", cap: "Spoon. Spoon starts with S.", ar: "ملعقة. تبدأ بـ S.",
+        say: [{ t: "Spoon. Spoon starts with S.", lang: "en", rate: .82 }, { t: "ملعقة، تبدأ بحرف S", lang: "ar" }], hold: 5600 },
+      { art: "letterS", cap: "Write it: down and around.", ar: "اكتبه: لأسفل ثم حول.",
+        say: [{ t: "Write it. Down and around.", lang: "en", rate: .82 }, { t: "اكتب الحرف: لأسفل ثم حول", lang: "ar" }], hold: 5600 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "sun", say: "sun", options: ["sun", "star"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "snake", say: "snake", options: ["snake", "spoon"], ans: 0 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "star", label: "star", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "spoon", label: "snake", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "sun", w: "sun" }, { art: "star", w: "star" }, { art: "snake", w: "snake" } ] },
+      { type: "count", prompt: "عُدّ النجوم واختر الرقم", art: "star", n: 3 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "sun", word: "sun", idx: 1 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Ss؟", options: ["sun", "ant"], ans: 0 }
+    ]
+  },
+
+  /* ======================= UNIT 2 · LESSON 3 ======================= */
+  u2l3: {
+    id: "u2l3", unit: 2, n: 3, kind: "talk", color: "coral",
+    en: "Colors and Shapes", ar: "الألوان والأشكال", icon: "circle",
+    goals: [
+      "أسمّي الألوان: red · yellow · green · blue.",
+      "أسمّي الأشكال: circle · square · triangle · rectangle.",
+      "أقول لون الشيء: The sky is blue."
+    ],
+    dialog: [
+      { who: "Hana", en: "Look at the shapes!", ar: "انظري إلى الأشكال!" },
+      { who: "Maya", en: "This is a circle. It is red.", ar: "هذا دائرة. إنها حمراء." },
+      { who: "Hana", en: "This is a square. It is green.", ar: "هذا مربع. إنه أخضر." },
+      { who: "Maya", en: "This is a triangle. It is yellow.", ar: "هذا مثلث. إنه أصفر." },
+      { who: "Hana", en: "This is a rectangle. It is blue.", ar: "هذا مستطيل. إنه أزرق." },
+      { who: "Maya", en: "The sun is yellow.", ar: "الشمس صفراء." },
+      { who: "Hana", en: "The flower is red.", ar: "الزهرة حمراء." }
+    ],
+    vocab: [
+      { w: "red", syl: ["red"], ar: "أحمر", art: "colorRed" },
+      { w: "yellow", syl: ["yel", "low"], ar: "أصفر", art: "colorYellow" },
+      { w: "green", syl: ["green"], ar: "أخضر", art: "colorGreen" },
+      { w: "blue", syl: ["blue"], ar: "أزرق", art: "colorBlue" },
+      { w: "circle", syl: ["cir", "cle"], ar: "دائرة", art: "circle" },
+      { w: "square", syl: ["square"], ar: "مربع", art: "square" },
+      { w: "triangle", syl: ["tri", "an", "gle"], ar: "مثلث", art: "triangle" },
+      { w: "rectangle", syl: ["rec", "tan", "gle"], ar: "مستطيل", art: "rectangle" }
+    ],
+    phrases: [
+      { en: "The sky is blue.", ar: "السماء زرقاء." },
+      { en: "The grass is green.", ar: "العشب أخضر." },
+      { en: "The sun is yellow.", ar: "الشمس صفراء." },
+      { en: "The flower is red.", ar: "الزهرة حمراء." }
+    ],
+    video: [
+      { art: "circle", cap: "This is a circle.", ar: "هذه دائرة.",
+        say: [{ t: "This is a circle.", lang: "en", rate: .85 }, { t: "هذه دائرة", lang: "ar" }], hold: 4800 },
+      { art: "square", cap: "This is a square.", ar: "هذا مربع.",
+        say: [{ t: "This is a square.", lang: "en", rate: .85 }, { t: "هذا مربع", lang: "ar" }], hold: 4800 },
+      { art: "triangle", cap: "This is a triangle.", ar: "هذا مثلث.",
+        say: [{ t: "This is a triangle.", lang: "en", rate: .85 }, { t: "هذا مثلث", lang: "ar" }], hold: 4800 },
+      { art: "rectangle", cap: "This is a rectangle.", ar: "هذا مستطيل.",
+        say: [{ t: "This is a rectangle.", lang: "en", rate: .85 }, { t: "هذا مستطيل", lang: "ar" }], hold: 4800 },
+      { art: "colorRed", cap: "Red. The flower is red.", ar: "أحمر. الزهرة حمراء.",
+        say: [{ t: "Red. The flower is red.", lang: "en", rate: .85 }, { t: "أحمر، الزهرة حمراء", lang: "ar" }], hold: 5200 },
+      { art: "colorGreen", cap: "Green. The grass is green.", ar: "أخضر. العشب أخضر.",
+        say: [{ t: "Green. The grass is green.", lang: "en", rate: .85 }, { t: "أخضر، العشب أخضر", lang: "ar" }], hold: 5200 },
+      { art: "colorBlue", cap: "Blue. The sky is blue.", ar: "أزرق. السماء زرقاء.",
+        say: [{ t: "Blue. The sky is blue.", lang: "en", rate: .85 }, { t: "أزرق، السماء زرقاء", lang: "ar" }], hold: 5200 },
+      { art: "colorYellow", cap: "Yellow. The sun is yellow.", ar: "أصفر. الشمس صفراء.",
+        say: [{ t: "Yellow. The sun is yellow.", lang: "en", rate: .85 }, { t: "أصفر، الشمس صفراء", lang: "ar" }], hold: 5200 }
+    ],
+    quiz: [
+      { type: "word", prompt: "اختر اسم الشكل", art: "circle", options: ["circle", "square"], ans: 0 },
+      { type: "word", prompt: "اختر اسم الشكل", art: "triangle", options: ["rectangle", "triangle"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "colorYellow", label: "yellow", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "colorBlue", label: "red", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "colorRed", w: "red" }, { art: "circle", w: "circle" }, { art: "square", w: "square" } ] },
+      { type: "count", prompt: "عُدّ المربعات واختر الرقم", art: "square", n: 4 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "rectangle", word: "rectangle", idx: 1 },
+      { type: "reply", say: "What color is the sky?", prompt: "اسمع السؤال واختر الإجابة", options: ["It is blue.", "It is a bird.", "Goodbye!"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The grass is green." }
+    ]
+  },
+
+  /* ======================= UNIT 2 · LESSON 4 ======================= */
+  u2l4: {
+    id: "u2l4", unit: 2, n: 4, kind: "phonics", color: "purple",
+    en: "Phonics · Aa", ar: "الصوتيات · حرف Aa", icon: "letterA",
+    letter: { up: "A", low: "a", sound: "/æ/" },
+    goals: [
+      "أعرف شكل الحرف Aa وصوته /æ/.",
+      "أقرأ كلمات تبدأ بـ Aa: ant · axe · apple · arrow",
+      "أكتب الحرف Aa."
+    ],
+    vocab: [
+      { w: "ant", syl: ["ant"], ar: "نملة", art: "ant" },
+      { w: "axe", syl: ["axe"], ar: "فأس", art: "axe" },
+      { w: "apple", syl: ["ap", "ple"], ar: "تفاحة", art: "apple" },
+      { w: "arrow", syl: ["ar", "row"], ar: "سهم", art: "arrow" }
+    ],
+    video: [
+      { art: "letterA", cap: "This is the letter A.", ar: "هذا حرف A.",
+        say: [{ t: "This is the letter A.", lang: "en", rate: .85 }, { t: "هذا حرف A", lang: "ar" }], hold: 5000 },
+      { art: "letterA", cap: "A says a, a, a.", ar: "حرف A ينطق آ.",
+        say: [{ t: "A says a. a, a, a.", lang: "en", rate: .8 }, { t: "حرف A ينطق آ", lang: "ar" }], hold: 5000 },
+      { art: "ant", cap: "Ant. Ant starts with A.", ar: "نملة. تبدأ بـ A.",
+        say: [{ t: "Ant. Ant starts with A.", lang: "en", rate: .82 }, { t: "نملة، تبدأ بحرف A", lang: "ar" }], hold: 5400 },
+      { art: "axe", cap: "Axe. Axe starts with A.", ar: "فأس. يبدأ بـ A.",
+        say: [{ t: "Axe. Axe starts with A.", lang: "en", rate: .82 }, { t: "فأس، يبدأ بحرف A", lang: "ar" }], hold: 5400 },
+      { art: "apple", cap: "Apple. Apple starts with A.", ar: "تفاحة. تبدأ بـ A.",
+        say: [{ t: "Apple. Apple starts with A.", lang: "en", rate: .82 }, { t: "تفاحة، تبدأ بحرف A", lang: "ar" }], hold: 5400 },
+      { art: "arrow", cap: "Arrow. Arrow starts with A.", ar: "سهم. يبدأ بـ A.",
+        say: [{ t: "Arrow. Arrow starts with A.", lang: "en", rate: .82 }, { t: "سهم، يبدأ بحرف A", lang: "ar" }], hold: 5400 },
+      { art: "letterA", cap: "Write it: up, down, across.", ar: "اكتبه: أعلى، أسفل، ثم خط.",
+        say: [{ t: "Write it. Up, down, across.", lang: "en", rate: .82 }, { t: "اكتب الحرف: أعلى ثم أسفل ثم خط", lang: "ar" }], hold: 5600 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "apple", say: "apple", options: ["apple", "ant"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "axe", say: "axe", options: ["arrow", "axe"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "ant", label: "ant", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "arrow", label: "apple", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "apple", w: "apple" }, { art: "ant", w: "ant" }, { art: "axe", w: "axe" } ] },
+      { type: "count", prompt: "عُدّ النملات واختر الرقم", art: "ant", n: 2 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "apple", word: "apple", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Aa؟", options: ["apple", "sun"], ans: 0 }
+    ]
+  },
 };
 
 
 /* ---------- Unit 1 test (the guide's Sample Test 1, rebuilt) ---------- */
-const UNITTEST = {
+const UNITTESTS = {
+  1: {
   id: "u1test", unit: 1, n: 5, isTest: true,
   en: "Unit 1 Test", ar: "اختبار الوحدة الأولى",
   quiz: [
@@ -276,4 +499,29 @@ const UNITTEST = {
     { type: "missing", prompt: "اكتب الحرف الناقص", art: "play", word: "play", idx: 1 },
     { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "What's your name?" }
   ]
-}; 
+},
+
+  2: {
+    id: "u2test", unit: 2, n: 5, isTest: true,
+    en: "Unit 2 Test", ar: "اختبار الوحدة الثانية",
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "butterfly", say: "butterfly", options: ["butterfly", "bird"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "grass", say: "grass", options: ["flower", "grass"], ans: 1 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "star", say: "star", options: ["spoon", "star"], ans: 1 },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "sky", w: "sky" }, { art: "flower", w: "flower" }, { art: "apple", w: "apple" } ] },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "snake", label: "snake", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "colorGreen", label: "blue", ans: false },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "triangle", label: "triangle", ans: true },
+      { type: "word", prompt: "اختر اسم الشكل", art: "square", options: ["circle", "square"], ans: 1 },
+      { type: "word", prompt: "اختر اسم الشكل", art: "rectangle", options: ["rectangle", "triangle"], ans: 0 },
+      { type: "count", prompt: "عُدّ النجوم واختر الرقم", art: "star", n: 5 },
+      { type: "count", prompt: "عُدّ المربعات واختر الرقم", art: "square", n: 4 },
+      { type: "count", prompt: "عُدّ النملات واختر الرقم", art: "ant", n: 3 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "bird", word: "bird", idx: 2 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "grass", word: "grass", idx: 3 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Ss؟", options: ["sun", "apple"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The sky is blue." }
+    ]
+  }
+};

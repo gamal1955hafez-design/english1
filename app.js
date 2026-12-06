@@ -479,13 +479,14 @@ function viewLearn(L) {
         </div>`).join("")}</div>
     </div>` : "";
 
-  const trace = L.kind === "phonics" ? `<div class="card">
+  const lt = (L.kind === "phonics" && L.letter) ? L.letter : null;
+  const trace = lt ? `<div class="card">
       <h3><span class="n">${L.dialog ? 4 : 2}</span> اكتب الحرف بإصبعك</h3>
       <div class="hint">اكتب فوق الحرف الرمادي بإصبعك أو بالماوس.</div>
       <div class="trace-wrap"><canvas id="trace"></canvas></div>
       <div class="trace-bar">
         <button class="btn ghost" id="trace-clear">${IC.eraser} امسح</button>
-        <button class="btn primary" data-say="${L.letter.up}. ${L.letter.low}." data-lang="en" data-rate="0.7">${IC.spk} اسمع الحرف</button>
+        <button class="btn primary" data-say="${lt.up}. ${lt.low}." data-lang="en" data-rate="0.7">${IC.spk} اسمع الحرف</button>
       </div>
     </div>` : "";
 

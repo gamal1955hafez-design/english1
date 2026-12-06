@@ -6,11 +6,11 @@
 
 const BANK = {
   en: "Assessments", ar: "التقييمات",
-  note: "أسئلة المراجعة العامة — كل تدريب مثل اختبار صغير",
+  note: "أسئلة المراجعة العامة · كل تدريب مثل اختبار صغير",
   groups: [
   {
-    id: "b7", n: 7, en: "Sample Test 7", ar: "تدريب ٧", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ٧",
+    id: "b7", n: 7, en: "Sample Test 7", ar: "تدريب 7", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 7",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "nurse", say: "nurse", options: ["nail", "nurse"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "ink", say: "ink", options: ["ink", "insect"], ans: 0 },
@@ -23,7 +23,7 @@ const BANK = {
       { type: "count", prompt: "عُدّ المربعات واختر الرقم", art: "square", n: 5 },
       { type: "count", prompt: "عُدّ المراوح واختر الرقم", art: "fan", n: 2 },
       { type: "count", prompt: "عُدّ النجمة واختر الرقم", art: "star", n: 10 },
-      { type: "count", prompt: "عُدّ المعالق واختر الرقم", art: "spoon", n: 7 },
+      { type: "count", prompt: "عُدّ الملاعق واختر الرقم", art: "spoon", n: 7 },
       { type: "missing", prompt: "اكتب الحرف الناقص", art: "door", word: "door", idx: 1 },
       { type: "missing", prompt: "اكتب الحرف الناقص", art: "elbow", word: "elbow", idx: 2 },
       { type: "missing", prompt: "اكتب الحرف الناقص", art: "teacher", word: "teacher", idx: 1 },
@@ -32,8 +32,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b8", n: 8, en: "Sample Test 8", ar: "تدريب ٨", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ٨",
+    id: "b8", n: 8, en: "Sample Test 8", ar: "تدريب 8", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 8",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "potato", say: "potato", options: ["pizza", "potato"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "fork", say: "fork", options: ["fork", "fan"], ans: 0 },
@@ -55,8 +55,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b9", n: 9, en: "Sample Test 9", ar: "تدريب ٩", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ٩",
+    id: "b9", n: 9, en: "Sample Test 9", ar: "تدريب 9", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 9",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "grapes", say: "grapes", options: ["goat", "grapes"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "panda", say: "panda", options: ["panda", "pizza"], ans: 0 },
@@ -78,8 +78,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b10", n: 10, en: "Sample Test 10", ar: "تدريب ١٠", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٠",
+    id: "b10", n: 10, en: "Sample Test 10", ar: "تدريب 10", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 10",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "table", say: "table", options: ["tree", "table"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "neck", say: "neck", options: ["neck", "nose"], ans: 0 },
@@ -101,8 +101,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b11", n: 11, en: "Sample Test 11", ar: "تدريب ١١", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١١",
+    id: "b11", n: 11, en: "Sample Test 11", ar: "تدريب 11", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 11",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "up", say: "up", options: ["up", "under"], ans: 0 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "gloves", say: "gloves", options: ["gloves", "guitar"], ans: 0 },
@@ -124,8 +124,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b12", n: 12, en: "Sample Test 12", ar: "تدريب ١٢", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٢",
+    id: "b12", n: 12, en: "Sample Test 12", ar: "تدريب 12", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 12",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "monkey", say: "monkey", options: ["monkey", "mouse"], ans: 0 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "tomato", say: "tomato", options: ["tiger", "tomato"], ans: 1 },
@@ -147,8 +147,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b13", n: 13, en: "Sample Test 13", ar: "تدريب ١٣", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٣",
+    id: "b13", n: 13, en: "Sample Test 13", ar: "تدريب 13", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 13",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "banana", say: "banana", options: ["boy", "banana"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "jam", say: "jam", options: ["jam", "jeans"], ans: 0 },
@@ -170,8 +170,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b14", n: 14, en: "Sample Test 14", ar: "تدريب ١٤", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٤",
+    id: "b14", n: 14, en: "Sample Test 14", ar: "تدريب 14", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 14",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "drum", say: "drum", options: ["door", "drum"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "ring", say: "ring", options: ["ring", "rocket"], ans: 0 },
@@ -193,8 +193,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b15", n: 15, en: "Sample Test 15", ar: "تدريب ١٥", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٥",
+    id: "b15", n: 15, en: "Sample Test 15", ar: "تدريب 15", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 15",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "ill", say: "ill", options: ["ink", "ill"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "pencil", say: "pencil", options: ["parrot", "pencil"], ans: 1 },
@@ -216,8 +216,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b16", n: 16, en: "Sample Test 16", ar: "تدريب ١٦", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٦",
+    id: "b16", n: 16, en: "Sample Test 16", ar: "تدريب 16", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 16",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "bird", say: "bird", options: ["bird", "ball"], ans: 0 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "jellyfish", say: "jellyfish", options: ["jellyfish", "jar"], ans: 0 },
@@ -239,8 +239,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b17", n: 17, en: "Sample Test 17", ar: "تدريب ١٧", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٧",
+    id: "b17", n: 17, en: "Sample Test 17", ar: "تدريب 17", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 17",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "ant", say: "ant", options: ["ant", "apple"], ans: 0 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "octopus", say: "octopus", options: ["ostrich", "octopus"], ans: 1 },
@@ -262,8 +262,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b18", n: 18, en: "Sample Test 18", ar: "تدريب ١٨", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٨",
+    id: "b18", n: 18, en: "Sample Test 18", ar: "تدريب 18", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 18",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "teacher", say: "teacher", options: ["tree", "teacher"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "spider", say: "spider", options: ["spoon", "spider"], ans: 1 },
@@ -285,8 +285,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b19", n: 19, en: "Sample Test 19", ar: "تدريب ١٩", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ١٩",
+    id: "b19", n: 19, en: "Sample Test 19", ar: "تدريب 19", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 19",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "insect", say: "insect", options: ["insect", "ink"], ans: 0 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "axe", say: "axe", options: ["arrow", "axe"], ans: 1 },
@@ -308,8 +308,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b20", n: 20, en: "Sample Test 20", ar: "تدريب ٢٠", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ٢٠",
+    id: "b20", n: 20, en: "Sample Test 20", ar: "تدريب 20", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 20",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "gloves", say: "gloves", options: ["guitar", "gloves"], ans: 1 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "doll", say: "doll", options: ["doll", "duck"], ans: 0 },
@@ -331,8 +331,8 @@ const BANK = {
     ]
   }
   ,{
-    id: "b21", n: 21, en: "Sample Test 21", ar: "تدريب ٢١", unit: 0, back: "#/bank",
-    kicker: "التقييمات · تدريب ٢١",
+    id: "b21", n: 21, en: "Sample Test 21", ar: "تدريب 21", unit: 0, back: "#/bank",
+    kicker: "التقييمات · تدريب 21",
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "frog", say: "frog", options: ["frog", "fork"], ans: 0 },
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "king", say: "king", options: ["kite", "king"], ans: 1 },

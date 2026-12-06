@@ -1557,7 +1557,7 @@ ART.jeans = S(`${DEFS}<rect x="0" y="0" width="200" height="200" fill="#EAF7FF"/
 /* --- letter cards Bb, Ll, Uu, Jj --- */
 ART.letterB = u3Letter(
   `<path class="s1" d="M58,146 L58,58 L92,58 q26,0 26,22 q0,22 -26,22 L58,102 L94,102 q28,0 28,22 q0,22 -28,22 L58,146" stroke="${P.blue}" stroke-width="14"/>`,
-  `<path d="M148,76 L148,124"/><circle cx="159" cy="114" r="10" stroke="${P.coral}" stroke-width="8"/>`);
+  `<path d="M148,76 L148,124" stroke="${P.coral}" stroke-width="8"/><circle cx="159" cy="114" r="10" stroke="${P.coral}" stroke-width="8"/>`);
 ART.letterL = u3Letter(
   `<path class="s1" d="M62,58 L62,146 L124,146" stroke="${P.blue}" stroke-width="14"/>`,
   `<path d="M160,74 L160,124" stroke="${P.coral}" stroke-width="8"/>`);

@@ -35,8 +35,11 @@ const UNITS = [
     en: "My Body and My Senses", ar: "جسمي وحواسي",
     lessons: ["u4l1", "u4l2", "u4l3", "u4l4"]
   },
-  { n: 5, ready: false, color: "green", icon: "tiger",
-    en: "On the Farm", ar: "في المزرعة" },
+  {
+    n: 5, ready: true, color: "green", icon: "farm",
+    en: "On the Farm", ar: "في المزرعة",
+    lessons: ["u5l1", "u5l2", "u5l3", "u5l4"]
+  },
   { n: 6, ready: false, color: "blue", icon: "insect",
     en: "Animals Around Me", ar: "الحيوانات من حولي" }
 ];
@@ -988,6 +991,257 @@ const LESSONS = {
       { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "I can see with my eyes." }
     ]
   },
+
+  /* ======================= UNIT 5 · LESSON 1 ======================= */
+  u5l1: {
+    id: "u5l1", unit: 5, n: 1, kind: "talk", color: "green",
+    en: "On the Farm", ar: "في المزرعة", icon: "farm",
+    goals: [
+      "أسمّي حيوانات المزرعة بالإنجليزية.",
+      "أقول: The cow is big. · The duck is small.",
+      "أعرف معاني: farm · cow · horse · duck · chicken"
+    ],
+    dialog: [
+      { who: "Maya", en: "Welcome to my farm!", ar: "أهلاً بكِ في مزرعتي!" },
+      { who: "Hana", en: "The farm is big!", ar: "المزرعة كبيرة!" },
+      { who: "Maya", en: "Look! This is a cow.", ar: "انظري! هذه بقرة." },
+      { who: "Hana", en: "The cow is big.", ar: "البقرة كبيرة." },
+      { who: "Maya", en: "This is a horse. The horse is big, too.", ar: "هذا حصان. الحصان كبير أيضًا." },
+      { who: "Hana", en: "And this is a duck. The duck is small.", ar: "وهذه بطة. البطة صغيرة." },
+      { who: "Maya", en: "This is a chicken. The chicken is small.", ar: "هذه دجاجة. الدجاجة صغيرة." },
+      { who: "Hana", en: "I love the farm!", ar: "أحب المزرعة!" }
+    ],
+    vocab: [
+      { w: "farm", syl: ["farm"], ar: "مزرعة", art: "farm" },
+      { w: "cow", syl: ["cow"], ar: "بقرة", art: "cow" },
+      { w: "horse", syl: ["horse"], ar: "حصان", art: "horse" },
+      { w: "duck", syl: ["duck"], ar: "بطة", art: "duck" },
+      { w: "chicken", syl: ["chick", "en"], ar: "دجاجة", art: "chicken" }
+    ],
+    phrases: [
+      { en: "The cow is big.", ar: "البقرة كبيرة." },
+      { en: "The duck is small.", ar: "البطة صغيرة." },
+      { en: "Welcome to my farm!", ar: "أهلاً بك في مزرعتي!" }
+    ],
+    video: [
+      { art: "farm", cap: "This is my farm.", ar: "هذه مزرعتي.",
+        say: [{ t: "This is my farm.", lang: "en", rate: .85 }, { t: "هذه مزرعتي", lang: "ar" }], hold: 4800 },
+      { art: "cow", cap: "This is a cow.", ar: "هذه بقرة.",
+        say: [{ t: "This is a cow.", lang: "en", rate: .85 }, { t: "هذه بقرة", lang: "ar" }], hold: 4600 },
+      { art: "cow", cap: "The cow is big.", ar: "البقرة كبيرة.",
+        say: [{ t: "The cow is big.", lang: "en", rate: .85 }, { t: "البقرة كبيرة", lang: "ar" }], hold: 4600 },
+      { art: "horse", cap: "The horse is big, too.", ar: "الحصان كبير أيضًا.",
+        say: [{ t: "The horse is big, too.", lang: "en", rate: .85 }, { t: "الحصان كبير أيضا", lang: "ar" }], hold: 5000 },
+      { art: "duck", cap: "This is a duck.", ar: "هذه بطة.",
+        say: [{ t: "This is a duck.", lang: "en", rate: .85 }, { t: "هذه بطة", lang: "ar" }], hold: 4600 },
+      { art: "duck", cap: "The duck is small.", ar: "البطة صغيرة.",
+        say: [{ t: "The duck is small.", lang: "en", rate: .85 }, { t: "البطة صغيرة", lang: "ar" }], hold: 4800 },
+      { art: "chicken", cap: "This is a chicken.", ar: "هذه دجاجة.",
+        say: [{ t: "This is a chicken.", lang: "en", rate: .85 }, { t: "هذه دجاجة", lang: "ar" }], hold: 4800 },
+      { art: "farm", cap: "I love the farm!", ar: "أحب المزرعة!",
+        say: [{ t: "I love the farm!", lang: "en", rate: .85 }, { t: "أحب المزرعة", lang: "ar" }], hold: 4600 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "cow", say: "cow", options: ["cow", "duck"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "duck", say: "duck", options: ["chicken", "duck"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "chicken", label: "chicken", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "farm", label: "cow", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "cow", w: "cow" }, { art: "horse", w: "horse" }, { art: "duck", w: "duck" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "duck", word: "duck", idx: 0 },
+      { type: "word", prompt: "اختر الكلمة", art: "chicken", options: ["chicken", "duck"], ans: 0 },
+      { type: "reply", say: "Is the cow big?", prompt: "اسمع السؤال واختر الإجابة", options: ["Yes, the cow is big.", "The duck is small.", "Goodbye!"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The cow is big." }
+    ]
+  },
+
+  /* ======================= UNIT 5 · LESSON 2 ======================= */
+  u5l2: {
+    id: "u5l2", unit: 5, n: 2, kind: "phonics", color: "mint",
+    en: "Phonics · Ee & Cc", ar: "الصوتيات · حرفا Ee و Cc", icon: "letterE",
+    goals: [
+      "أسمع صوت /e/ وأربطه بحرف Ee.",
+      "أسمع صوت /k/ وأربطه بحرف Cc.",
+      "أعرف معاني: egg · elephant · elbow · cat · cake · cup"
+    ],
+    dialog: [
+      { who: "Maya", en: "Listen: /e/ /e/ egg.", ar: "اسمعي: إ egg." },
+      { who: "Hana", en: "/e/ elephant, /e/ elbow.", ar: "إ elephant، إ elbow." },
+      { who: "Maya", en: "Ee is for egg and elephant.", ar: "حرف Ee لكلمتي egg و elephant." },
+      { who: "Hana", en: "Now listen: /k/ /k/ cat.", ar: "والآن اسمعي: ك cat." },
+      { who: "Maya", en: "/k/ cake, /k/ cup.", ar: "ك cake، ك cup." },
+      { who: "Hana", en: "Cc is for cat and cake.", ar: "حرف Cc لكلمتي cat و cake." },
+      { who: "Maya", en: "A cat and a cake!", ar: "قطة وكعكة!" },
+      { who: "Hana", en: "I can hear /e/ and /k/!", ar: "أستطيع أن أسمع صوتي /e/ و /k/!" }
+    ],
+    vocab: [
+      { w: "egg", syl: ["egg"], ar: "بيضة", art: "egg" },
+      { w: "elephant", syl: ["el", "e", "phant"], ar: "فيل", art: "elephant" },
+      { w: "elbow", syl: ["el", "bow"], ar: "مرفق", art: "elbow" },
+      { w: "cat", syl: ["cat"], ar: "قطة", art: "cat" },
+      { w: "cake", syl: ["cake"], ar: "كعكة", art: "cake" },
+      { w: "cup", syl: ["cup"], ar: "كوب", art: "cup" }
+    ],
+    phrases: [
+      { en: "Ee is for egg.", ar: "حرف Ee لكلمة egg." },
+      { en: "Cc is for cat.", ar: "حرف Cc لكلمة cat." },
+      { en: "I can hear /e/ and /k/.", ar: "أسمع صوتي /e/ و /k/." }
+    ],
+    video: [
+      { art: "letterE", cap: "This is letter Ee.", ar: "هذا حرف Ee.",
+        say: [{ t: "Letter E. Ee.", lang: "en", rate: .85 }, { t: "حرف Ee", lang: "ar" }], hold: 4800 },
+      { art: "egg", cap: "/e/ /e/ egg.", ar: "إ egg.",
+        say: [{ t: "Egg.", lang: "en", rate: .8 }, { t: "بيضة", lang: "ar" }], hold: 4200 },
+      { art: "elephant", cap: "/e/ /e/ elephant.", ar: "إ elephant.",
+        say: [{ t: "Elephant.", lang: "en", rate: .8 }, { t: "فيل", lang: "ar" }], hold: 4600 },
+      { art: "elbow", cap: "/e/ /e/ elbow.", ar: "إ elbow.",
+        say: [{ t: "Elbow.", lang: "en", rate: .8 }, { t: "مرفق", lang: "ar" }], hold: 4400 },
+      { art: "letterC", cap: "This is letter Cc.", ar: "هذا حرف Cc.",
+        say: [{ t: "Letter C. Cc.", lang: "en", rate: .85 }, { t: "حرف Cc", lang: "ar" }], hold: 4800 },
+      { art: "cat", cap: "/k/ /k/ cat.", ar: "ك cat.",
+        say: [{ t: "Cat.", lang: "en", rate: .8 }, { t: "قطة", lang: "ar" }], hold: 4200 },
+      { art: "cake", cap: "/k/ /k/ cake.", ar: "ك cake.",
+        say: [{ t: "Cake.", lang: "en", rate: .8 }, { t: "كعكة", lang: "ar" }], hold: 4200 },
+      { art: "cup", cap: "/k/ /k/ cup.", ar: "ك cup.",
+        say: [{ t: "Cup.", lang: "en", rate: .8 }, { t: "كوب", lang: "ar" }], hold: 4200 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "elephant", say: "elephant", options: ["elephant", "elbow"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "cat", say: "cat", options: ["cup", "cat"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "cake", label: "cake", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "cup", label: "cat", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "egg", w: "egg" }, { art: "elephant", w: "elephant" }, { art: "cake", w: "cake" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "cat", word: "cat", idx: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Ee؟", options: ["egg", "cat"], ans: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Cc؟", options: ["elbow", "cup"], ans: 1 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "Cc is for cat." }
+    ]
+  },
+
+  /* ======================= UNIT 5 · LESSON 3 ======================= */
+  u5l3: {
+    id: "u5l3", unit: 5, n: 3, kind: "numbers", color: "blue",
+    en: "Numbers 6 to 10", ar: "الأعداد من 6 إلى 10", icon: "count6",
+    goals: [
+      "أعدّ من 6 إلى 10 بالإنجليزية.",
+      "أسأل: How many horses can you see? وأجيب: I can see 6 horses.",
+      "أعرف معاني: six · seven · eight · nine · ten"
+    ],
+    dialog: [
+      { who: "Maya", en: "Look at the farm! How many horses can you see?", ar: "انظري إلى المزرعة! كم حصانًا ترين؟" },
+      { who: "Hana", en: "I can see 6 horses.", ar: "أرى 6 أحصنة." },
+      { who: "Maya", en: "How many ducks?", ar: "وكم بطة؟" },
+      { who: "Hana", en: "I can see 7 ducks.", ar: "أرى 7 بطات." },
+      { who: "Maya", en: "Count the chickens!", ar: "عُدّي الدجاجات!" },
+      { who: "Hana", en: "There are 8 chickens.", ar: "هناك 8 دجاجات." },
+      { who: "Maya", en: "And how many cows?", ar: "وكم بقرة؟" },
+      { who: "Hana", en: "I can see 10 cows!", ar: "أرى 10 بقرات!" }
+    ],
+    vocab: [
+      { w: "six", syl: ["six"], ar: "ستة", art: "count6" },
+      { w: "seven", syl: ["sev", "en"], ar: "سبعة", art: "count7" },
+      { w: "eight", syl: ["eight"], ar: "ثمانية", art: "count8" },
+      { w: "nine", syl: ["nine"], ar: "تسعة", art: "count9" },
+      { w: "ten", syl: ["ten"], ar: "عشرة", art: "count10" }
+    ],
+    phrases: [
+      { en: "How many horses can you see?", ar: "كم حصانًا ترين؟" },
+      { en: "I can see 6 horses.", ar: "أرى 6 أحصنة." },
+      { en: "Count the chickens.", ar: "عُدّي الدجاجات." }
+    ],
+    video: [
+      { art: "count6", cap: "Six apples.", ar: "ست تفاحات.",
+        say: [{ t: "Six apples.", lang: "en", rate: .85 }, { t: "ست تفاحات", lang: "ar" }], hold: 4200 },
+      { art: "count7", cap: "Seven apples.", ar: "سبع تفاحات.",
+        say: [{ t: "Seven apples.", lang: "en", rate: .85 }, { t: "سبع تفاحات", lang: "ar" }], hold: 4400 },
+      { art: "count8", cap: "Eight apples.", ar: "ثماني تفاحات.",
+        say: [{ t: "Eight apples.", lang: "en", rate: .85 }, { t: "ثماني تفاحات", lang: "ar" }], hold: 4400 },
+      { art: "count9", cap: "Nine apples.", ar: "تسع تفاحات.",
+        say: [{ t: "Nine apples.", lang: "en", rate: .85 }, { t: "تسع تفاحات", lang: "ar" }], hold: 4400 },
+      { art: "count10", cap: "Ten apples.", ar: "عشر تفاحات.",
+        say: [{ t: "Ten apples.", lang: "en", rate: .85 }, { t: "عشر تفاحات", lang: "ar" }], hold: 4400 },
+      { art: "horse", cap: "How many horses can you see? I can see 6 horses.", ar: "كم حصانًا ترين؟ أرى 6 أحصنة.",
+        say: [{ t: "How many horses can you see? I can see six horses.", lang: "en", rate: .85 }, { t: "كم حصانا ترين؟ أرى ستة أحصنة", lang: "ar" }], hold: 6200 },
+      { art: "duck", cap: "I can see 7 ducks.", ar: "أرى 7 بطات.",
+        say: [{ t: "I can see seven ducks.", lang: "en", rate: .85 }, { t: "أرى سبع بطات", lang: "ar" }], hold: 5000 },
+      { art: "cow", cap: "Count the cows. There are 10 cows.", ar: "عُدّي البقرات. هناك 10 بقرات.",
+        say: [{ t: "Count the cows. There are ten cows.", lang: "en", rate: .85 }, { t: "عدي البقرات. هناك عشر بقرات", lang: "ar" }], hold: 6000 }
+    ],
+    quiz: [
+      { type: "count", prompt: "عُدّ الأحصنة واختر الرقم", art: "horse", n: 6 },
+      { type: "count", prompt: "عُدّ البطات واختر الرقم", art: "duck", n: 7 },
+      { type: "count", prompt: "عُدّ الدجاجات واختر الرقم", art: "chicken", n: 8 },
+      { type: "count", prompt: "عُدّ البقرات واختر الرقم", art: "cow", n: 10 },
+      { type: "listenWord", prompt: "اسمع واختر الرقم", pic: "count9", say: "nine", options: ["nine", "seven"], ans: 0 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "count6", label: "six", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "count8", label: "ten", ans: false },
+      { type: "reply", say: "How many horses can you see?", prompt: "اسمع السؤال واختر الإجابة", options: ["I can see 6 horses.", "The duck is small.", "Goodbye!"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "I can see six horses." }
+    ]
+  },
+
+  /* ======================= UNIT 5 · LESSON 4 ======================= */
+  u5l4: {
+    id: "u5l4", unit: 5, n: 4, kind: "talk", color: "sun",
+    en: "What the Farm Gives Us", ar: "ما تعطينا المزرعة", icon: "milk",
+    goals: [
+      "أسمّي طعام المزرعة بالإنجليزية.",
+      "أقول: The cow gives us milk. · The chicken gives us eggs.",
+      "أعرف معاني: milk · cheese · meat · eggs"
+    ],
+    dialog: [
+      { who: "Maya", en: "The cow gives us milk.", ar: "البقرة تعطينا اللبن." },
+      { who: "Hana", en: "I like milk!", ar: "أحب اللبن!" },
+      { who: "Maya", en: "We make cheese from milk.", ar: "نصنع الجبن من اللبن." },
+      { who: "Hana", en: "I like cheese, too.", ar: "أحب الجبن أيضًا." },
+      { who: "Maya", en: "The cow gives us meat.", ar: "البقرة تعطينا اللحم." },
+      { who: "Hana", en: "And the chicken gives us eggs.", ar: "والدجاجة تعطينا البيض." },
+      { who: "Maya", en: "Eggs, milk and cheese!", ar: "بيض ولبن وجبن!" },
+      { who: "Hana", en: "Thank you, farm!", ar: "شكرًا لكِ يا مزرعة!" }
+    ],
+    vocab: [
+      { w: "milk", syl: ["milk"], ar: "لبن", art: "milk" },
+      { w: "cheese", syl: ["cheese"], ar: "جبن", art: "cheese" },
+      { w: "meat", syl: ["meat"], ar: "لحم", art: "meat" },
+      { w: "eggs", syl: ["eggs"], ar: "بيض", art: "eggs" }
+    ],
+    phrases: [
+      { en: "The cow gives us milk.", ar: "البقرة تعطينا اللبن." },
+      { en: "The chicken gives us eggs.", ar: "الدجاجة تعطينا البيض." },
+      { en: "I like cheese.", ar: "أحب الجبن." }
+    ],
+    video: [
+      { art: "milk", cap: "This is milk.", ar: "هذا لبن.",
+        say: [{ t: "This is milk.", lang: "en", rate: .85 }, { t: "هذا لبن", lang: "ar" }], hold: 4400 },
+      { art: "cheese", cap: "This is cheese.", ar: "هذا جبن.",
+        say: [{ t: "This is cheese.", lang: "en", rate: .85 }, { t: "هذا جبن", lang: "ar" }], hold: 4400 },
+      { art: "meat", cap: "This is meat.", ar: "هذا لحم.",
+        say: [{ t: "This is meat.", lang: "en", rate: .85 }, { t: "هذا لحم", lang: "ar" }], hold: 4400 },
+      { art: "eggs", cap: "These are eggs.", ar: "هذه بيضات.",
+        say: [{ t: "These are eggs.", lang: "en", rate: .85 }, { t: "هذه بيضات", lang: "ar" }], hold: 4600 },
+      { art: "cow", cap: "The cow gives us milk.", ar: "البقرة تعطينا اللبن.",
+        say: [{ t: "The cow gives us milk.", lang: "en", rate: .85 }, { t: "البقرة تعطينا اللبن", lang: "ar" }], hold: 5200 },
+      { art: "cheese", cap: "We make cheese from milk.", ar: "نصنع الجبن من اللبن.",
+        say: [{ t: "We make cheese from milk.", lang: "en", rate: .85 }, { t: "نصنع الجبن من اللبن", lang: "ar" }], hold: 5200 },
+      { art: "chicken", cap: "The chicken gives us eggs.", ar: "الدجاجة تعطينا البيض.",
+        say: [{ t: "The chicken gives us eggs.", lang: "en", rate: .85 }, { t: "الدجاجة تعطينا البيض", lang: "ar" }], hold: 5200 },
+      { art: "farm", cap: "Thank you, farm!", ar: "شكرًا لكِ يا مزرعة!",
+        say: [{ t: "Thank you, farm!", lang: "en", rate: .85 }, { t: "شكرا لك يا مزرعة", lang: "ar" }], hold: 4600 }
+    ],
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "milk", say: "milk", options: ["milk", "cheese"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "eggs", say: "eggs", options: ["meat", "eggs"], ans: 1 },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "cheese", label: "cheese", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "meat", label: "milk", ans: false },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "milk", w: "milk" }, { art: "cheese", w: "cheese" }, { art: "eggs", w: "eggs" } ] },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "milk", word: "milk", idx: 0 },
+      { type: "word", prompt: "اختر الكلمة", art: "meat", options: ["meat", "cheese"], ans: 0 },
+      { type: "reply", say: "What does the cow give us?", prompt: "اسمع السؤال واختر الإجابة", options: ["The cow gives us milk.", "The duck is small.", "Goodbye!"], ans: 0 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The cow gives us milk." }
+    ]
+  },
 };
 
 
@@ -1086,6 +1340,30 @@ const UNITTESTS = {
       { type: "letter", prompt: "أي كلمة تبدأ بحرف Rr؟", options: ["rabbit", "kite"], ans: 0 },
       { type: "letter", prompt: "أي كلمة تبدأ بحرف Kk؟", options: ["red", "king"], ans: 1 },
       { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "I can see with my eyes." }
+    ]
+  },
+
+  5: {
+    id: "u5test", unit: 5, n: 5, isTest: true,
+    en: "Unit 5 Test", ar: "اختبار الوحدة الخامسة",
+    quiz: [
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "cow", say: "cow", options: ["cow", "horse"], ans: 0 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "elephant", say: "elephant", options: ["elbow", "elephant"], ans: 1 },
+      { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "milk", say: "milk", options: ["milk", "meat"], ans: 0 },
+      { type: "match", prompt: "صِل الكلمة بالصورة", pairs: [
+          { art: "duck", w: "duck" }, { art: "cake", w: "cake" }, { art: "cheese", w: "cheese" } ] },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "chicken", label: "chicken", ans: true },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "cat", label: "cup", ans: false },
+      { type: "tf", prompt: "هل الصورة تطابق الكلمة؟", art: "farm", label: "farm", ans: true },
+      { type: "count", prompt: "عُدّ الأحصنة واختر الرقم", art: "horse", n: 6 },
+      { type: "count", prompt: "عُدّ البطات واختر الرقم", art: "duck", n: 9 },
+      { type: "count", prompt: "عُدّ البقرات واختر الرقم", art: "cow", n: 10 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "duck", word: "duck", idx: 3 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "cake", word: "cake", idx: 0 },
+      { type: "missing", prompt: "اكتب الحرف الناقص", art: "milk", word: "milk", idx: 3 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Ee؟", options: ["elephant", "cat"], ans: 0 },
+      { type: "letter", prompt: "أي كلمة تبدأ بحرف Cc؟", options: ["egg", "cup"], ans: 1 },
+      { type: "copy", prompt: "اكتب الجملة بإصبعك", sentence: "The cow gives us milk." }
     ]
   },
 };

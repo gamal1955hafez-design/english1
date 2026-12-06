@@ -10,7 +10,7 @@ const APP = {
   en: "English for Grade 1",
   ar: "الصف الأول الابتدائي",
   term: "الترم الأول",
-  year: "٢٠٢٥ / ٢٠٢٦"
+  year: "2025 / 2026"
 };
 
 /* ---------- Units ---------- */
@@ -385,7 +385,7 @@ const LESSONS = {
     ],
     dialog: [
       { who: "Hana", en: "Look at the shapes!", ar: "انظري إلى الأشكال!" },
-      { who: "Maya", en: "This is a circle. It is red.", ar: "هذا دائرة. إنها حمراء." },
+      { who: "Maya", en: "This is a circle. It is red.", ar: "هذه دائرة. إنها حمراء." },
       { who: "Hana", en: "This is a square. It is green.", ar: "هذا مربع. إنه أخضر." },
       { who: "Maya", en: "This is a triangle. It is yellow.", ar: "هذا مثلث. إنه أصفر." },
       { who: "Hana", en: "This is a rectangle. It is blue.", ar: "هذا مستطيل. إنه أزرق." },
@@ -568,7 +568,7 @@ const LESSONS = {
       { who: "Maya", en: "Now listen: /p/ /p/ pencil.", ar: "والآن اسمعي: ب pencil." },
       { who: "Hana", en: "/p/ pizza, /p/ panda.", ar: "ب pizza، ب panda." },
       { who: "Maya", en: "Pp is for pencil and pizza.", ar: "حرف Pp لكلمتي pencil و pizza." },
-      { who: "Hana", en: "I can hear /n/ and /p/!", ar: "أستطيع أن أسمع صوتي /n/ و /p/!" }
+      { who: "Hana", en: "I can hear /n/ and /p/!", ar: "أستطيع أن أسمع الصوتين /n/ و /p/!" }
     ],
     vocab: [
       { w: "nose", syl: ["nose"], ar: "أنف", art: "nose" },
@@ -694,7 +694,7 @@ const LESSONS = {
       { who: "Maya", en: "/d/ dog, /d/ drum.", ar: "د dog، د drum." },
       { who: "Hana", en: "Dd is for dog and drum.", ar: "حرف Dd لكلمتي dog و drum." },
       { who: "Maya", en: "Listen: hat, horse, dog, drum!", ar: "اسمعي: hat، horse، dog، drum!" },
-      { who: "Hana", en: "I can hear /h/ and /d/!", ar: "أستطيع أن أسمع صوتي /h/ و /d/!" }
+      { who: "Hana", en: "I can hear /h/ and /d/!", ar: "أستطيع أن أسمع الصوتين /h/ و /d/!" }
     ],
     vocab: [
       { w: "hat", syl: ["hat"], ar: "قبعة", art: "hat" },
@@ -707,7 +707,7 @@ const LESSONS = {
     phrases: [
       { en: "Hh is for hat.", ar: "حرف Hh لكلمة hat." },
       { en: "Dd is for drum.", ar: "حرف Dd لكلمة drum." },
-      { en: "I can hear /h/ and /d/.", ar: "أسمع صوتي /h/ و /d/." }
+      { en: "I can hear /h/ and /d/.", ar: "أسمع الصوتين /h/ و /d/." }
     ],
     video: [
       { art: "letterH", cap: "This is letter Hh.", ar: "هذا حرف Hh.",
@@ -822,7 +822,7 @@ const LESSONS = {
       { who: "Maya", en: "/k/ king, /k/ kitchen.", ar: "ك king، ك kitchen." },
       { who: "Hana", en: "Kk is for kite and king.", ar: "حرف Kk لكلمتي kite و king." },
       { who: "Maya", en: "Red kite, big king!", ar: "طائرة ورقية حمراء، ملك كبير!" },
-      { who: "Hana", en: "I can hear /r/ and /k/!", ar: "أستطيع أن أسمع صوتي /r/ و /k/!" }
+      { who: "Hana", en: "I can hear /r/ and /k/!", ar: "أستطيع أن أسمع الصوتين /r/ و /k/!" }
     ],
     vocab: [
       { w: "red", syl: ["red"], ar: "أحمر", art: "colorRed" },
@@ -835,7 +835,7 @@ const LESSONS = {
     phrases: [
       { en: "Rr is for red.", ar: "حرف Rr لكلمة red." },
       { en: "Kk is for kite.", ar: "حرف Kk لكلمة kite." },
-      { en: "I can hear /r/ and /k/.", ar: "أسمع صوتي /r/ و /k/." }
+      { en: "I can hear /r/ and /k/.", ar: "أسمع الصوتين /r/ و /k/." }
     ],
     video: [
       { art: "letterR", cap: "This is letter Rr.", ar: "هذا حرف Rr.",
@@ -1024,7 +1024,7 @@ const LESSONS = {
     phrases: [
       { en: "The cow is big.", ar: "البقرة كبيرة." },
       { en: "The duck is small.", ar: "البطة صغيرة." },
-      { en: "Welcome to my farm!", ar: "أهلاً بك في مزرعتي!" }
+      { en: "Welcome to my farm!", ar: "أهلاً بكِ في مزرعتي!" }
     ],
     video: [
       { art: "farm", cap: "This is my farm.", ar: "هذه مزرعتي.",
@@ -1034,7 +1034,7 @@ const LESSONS = {
       { art: "cow", cap: "The cow is big.", ar: "البقرة كبيرة.",
         say: [{ t: "The cow is big.", lang: "en", rate: .85 }, { t: "البقرة كبيرة", lang: "ar" }], hold: 4600 },
       { art: "horse", cap: "The horse is big, too.", ar: "الحصان كبير أيضًا.",
-        say: [{ t: "The horse is big, too.", lang: "en", rate: .85 }, { t: "الحصان كبير أيضا", lang: "ar" }], hold: 5000 },
+        say: [{ t: "The horse is big, too.", lang: "en", rate: .85 }, { t: "الحصان كبير أيضًا", lang: "ar" }], hold: 5000 },
       { art: "duck", cap: "This is a duck.", ar: "هذه بطة.",
         say: [{ t: "This is a duck.", lang: "en", rate: .85 }, { t: "هذه بطة", lang: "ar" }], hold: 4600 },
       { art: "duck", cap: "The duck is small.", ar: "البطة صغيرة.",
@@ -1075,7 +1075,7 @@ const LESSONS = {
       { who: "Maya", en: "/k/ cake, /k/ cup.", ar: "ك cake، ك cup." },
       { who: "Hana", en: "Cc is for cat and cake.", ar: "حرف Cc لكلمتي cat و cake." },
       { who: "Maya", en: "A cat and a cake!", ar: "قطة وكعكة!" },
-      { who: "Hana", en: "I can hear /e/ and /k/!", ar: "أستطيع أن أسمع صوتي /e/ و /k/!" }
+      { who: "Hana", en: "I can hear /e/ and /k/!", ar: "أستطيع أن أسمع الصوتين /e/ و /k/!" }
     ],
     vocab: [
       { w: "egg", syl: ["egg"], ar: "بيضة", art: "egg" },
@@ -1088,7 +1088,7 @@ const LESSONS = {
     phrases: [
       { en: "Ee is for egg.", ar: "حرف Ee لكلمة egg." },
       { en: "Cc is for cat.", ar: "حرف Cc لكلمة cat." },
-      { en: "I can hear /e/ and /k/.", ar: "أسمع صوتي /e/ و /k/." }
+      { en: "I can hear /e/ and /k/.", ar: "أسمع الصوتين /e/ و /k/." }
     ],
     video: [
       { art: "letterE", cap: "This is letter Ee.", ar: "هذا حرف Ee.",
@@ -1165,11 +1165,11 @@ const LESSONS = {
       { art: "count10", cap: "Ten apples.", ar: "عشر تفاحات.",
         say: [{ t: "Ten apples.", lang: "en", rate: .85 }, { t: "عشر تفاحات", lang: "ar" }], hold: 4400 },
       { art: "horse", cap: "How many horses can you see? I can see 6 horses.", ar: "كم حصانًا ترين؟ أرى 6 أحصنة.",
-        say: [{ t: "How many horses can you see? I can see six horses.", lang: "en", rate: .85 }, { t: "كم حصانا ترين؟ أرى ستة أحصنة", lang: "ar" }], hold: 6200 },
+        say: [{ t: "How many horses can you see? I can see six horses.", lang: "en", rate: .85 }, { t: "كم حصانًا ترين؟ أرى ستة أحصنة", lang: "ar" }], hold: 6200 },
       { art: "duck", cap: "I can see 7 ducks.", ar: "أرى 7 بطات.",
         say: [{ t: "I can see seven ducks.", lang: "en", rate: .85 }, { t: "أرى سبع بطات", lang: "ar" }], hold: 5000 },
       { art: "cow", cap: "Count the cows. There are 10 cows.", ar: "عُدّي البقرات. هناك 10 بقرات.",
-        say: [{ t: "Count the cows. There are ten cows.", lang: "en", rate: .85 }, { t: "عدي البقرات. هناك عشر بقرات", lang: "ar" }], hold: 6000 }
+        say: [{ t: "Count the cows. There are ten cows.", lang: "en", rate: .85 }, { t: "عُدّي البقرات. هناك عشر بقرات", lang: "ar" }], hold: 6000 }
     ],
     quiz: [
       { type: "count", prompt: "عُدّ الأحصنة واختر الرقم", art: "horse", n: 6 },
@@ -1230,7 +1230,7 @@ const LESSONS = {
       { art: "chicken", cap: "The chicken gives us eggs.", ar: "الدجاجة تعطينا البيض.",
         say: [{ t: "The chicken gives us eggs.", lang: "en", rate: .85 }, { t: "الدجاجة تعطينا البيض", lang: "ar" }], hold: 5200 },
       { art: "farm", cap: "Thank you, farm!", ar: "شكرًا لكِ يا مزرعة!",
-        say: [{ t: "Thank you, farm!", lang: "en", rate: .85 }, { t: "شكرا لك يا مزرعة", lang: "ar" }], hold: 4600 }
+        say: [{ t: "Thank you, farm!", lang: "en", rate: .85 }, { t: "شكرًا لكِ يا مزرعة", lang: "ar" }], hold: 4600 }
     ],
     quiz: [
       { type: "listenWord", prompt: "اسمع واختر الكلمة التي تسمعها", pic: "milk", say: "milk", options: ["milk", "cheese"], ans: 0 },
@@ -1284,7 +1284,7 @@ const LESSONS = {
     ],
     video: [
       { art: "jungle", cap: "Welcome to the jungle!", ar: "مرحبًا بالغابة!",
-        say: [{ t: "Welcome to the jungle!", lang: "en", rate: .85 }, { t: "مرحبا بالغابة", lang: "ar" }], hold: 4800 },
+        say: [{ t: "Welcome to the jungle!", lang: "en", rate: .85 }, { t: "مرحبًا بالغابة", lang: "ar" }], hold: 4800 },
       { art: "lion", cap: "This is a lion.", ar: "هذا أسد.",
         say: [{ t: "This is a lion.", lang: "en", rate: .85 }, { t: "هذا أسد", lang: "ar" }], hold: 4600 },
       { art: "lion", cap: "I can see 2 lions.", ar: "أرى أسدين.",
@@ -1296,7 +1296,7 @@ const LESSONS = {
       { art: "tree", cap: "The monkey is in the tree.", ar: "القرد في الشجرة.",
         say: [{ t: "The monkey is in the tree.", lang: "en", rate: .85 }, { t: "القرد في الشجرة", lang: "ar" }], hold: 5000 },
       { art: "elephant", cap: "I see an elephant and a giraffe.", ar: "أرى فيلًا وزرافة.",
-        say: [{ t: "I see an elephant and a giraffe.", lang: "en", rate: .85 }, { t: "أرى فيلا وزرافة", lang: "ar" }], hold: 5400 },
+        say: [{ t: "I see an elephant and a giraffe.", lang: "en", rate: .85 }, { t: "أرى فيلًا وزرافة", lang: "ar" }], hold: 5400 },
       { art: "snake", cap: "A snake is on the ground!", ar: "ثعبان على الأرض!",
         say: [{ t: "A snake is on the ground!", lang: "en", rate: .85 }, { t: "ثعبان على الأرض", lang: "ar" }], hold: 4800 }
     ],
@@ -1643,3 +1643,4 @@ const UNITTESTS = {
   },
 
 };
+

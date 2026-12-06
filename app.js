@@ -638,7 +638,7 @@ const Quiz = {
 
     root.innerHTML = `<div class="quiz-top">
         <div class="bar"><i style="width:${pct}%"></i></div>
-        <div class="score">${this.score} / ${total}</div>
+        <div class="score" dir="ltr">${this.score} / ${total}</div>
       </div>
       <div class="q-card" id="qCard">
         <div style="font-size:12px;font-weight:800;color:#9A93AC;margin-bottom:6px">سؤال ${this.i + 1} من ${total}</div>

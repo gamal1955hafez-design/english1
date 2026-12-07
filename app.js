@@ -411,7 +411,7 @@ function viewHome() {
     <div class="section-title"><span class="dot"></span> التقييمات</div>
     <div class="lessons">
       <button class="lesson-card test" data-go="#/bank">
-        <div class="thumb">${ART.board}</div>
+        <div class="thumb">${ART.assess || ART.board}</div>
         <div class="txt"><div class="kicker">التقييمات · ${BANK.groups.length} تدريبًا</div>
           <div class="name">${esc(BANK.en)}<small>${esc(BANK.note)}</small></div></div>
         <div class="go">›</div></button>
@@ -445,7 +445,7 @@ function viewUnit(n) {
     <div class="section-title"><span class="dot"></span> دروس الوحدة</div>
     <div class="lessons">${lessons}
       ${UNITTESTS[u.n] ? `<button class="lesson-card test" data-go="#/test/${u.n}">
-        <div class="thumb">${ART.board}</div>
+        <div class="thumb">${ART.assess || ART.board}</div>
         <div class="txt"><div class="kicker">اختبار الوحدة</div>
           <div class="name">${esc(UNITTESTS[u.n].en)}<small>أسئلة على الوحدة كلها</small></div></div>
         <div class="go">›</div></button>` : ""}
@@ -578,7 +578,7 @@ function viewTest(T) {
   return `<div class="screen">
     ${topbar("#/unit/" + T.unit, "اختبار الوحدة " + T.unit, T.en)}
     <div class="unit-head">
-      <div class="badge">${ART.board}</div>
+      <div class="badge">${ART.assess || ART.board}</div>
       <div><h2>${esc(T.en)}</h2><p>${esc(T.ar)}</p></div>
     </div>
     <div id="quizRoot"></div>
@@ -591,7 +591,7 @@ function viewBank() {
   const cards = BANK.groups.map(g => {
     const pr = Progress.get(g.id);
     return `<button class="lesson-card" data-go="#/bank/${g.id}">
-      <div class="thumb">${ART.board}</div>
+      <div class="thumb">${ART.assess || ART.board}</div>
       <div class="txt">
         <div class="kicker">تدريب ${g.n} ${pr ? "· " + starRow(pr.stars, 12) : ""}</div>
         <div class="name">${esc(g.en)}<small>${g.quiz.length} سؤال · مثل اختبار صغير</small></div>
@@ -603,7 +603,7 @@ function viewBank() {
   return `<div class="screen">
     ${topbar("#/", "التقييمات", BANK.en)}
     <div class="unit-head">
-      <div class="badge">${ART.board}</div>
+      <div class="badge">${ART.assess || ART.board}</div>
       <div><h2>${esc(BANK.en)}</h2><p>${esc(BANK.ar)}</p></div>
     </div>
     <div class="section-title"><span class="dot"></span> تدريبات على كل الوحدات</div>
@@ -616,7 +616,7 @@ function viewBankGroup(G) {
   return `<div class="screen">
     ${topbar(G.back || "#/bank", G.kicker || ("تدريب " + G.n), G.en)}
     <div class="unit-head">
-      <div class="badge">${ART.board}</div>
+      <div class="badge">${ART.assess || ART.board}</div>
       <div><h2>${esc(G.en)}</h2><p>${esc(G.ar)}</p></div>
     </div>
     <div id="quizRoot"></div>

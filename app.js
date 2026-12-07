@@ -233,7 +233,6 @@ function footer() {
     <div class="name">${esc(APP.author)}</div>
     <div class="sub">${esc(APP.ar)} · ${esc(APP.term)}</div>
     <a class="tel" href="tel:${esc(APP.phone)}" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#3573BE;text-decoration:none">للتواصل: ${esc(APP.phone)}</a>
-    ${Codes.has() ? `<div style="margin-top:4px"><button id="resetCode" style="background:none;border:0;padding:2px 6px;font-size:10.5px;font-weight:700;color:#B7AFC7;text-decoration:underline;cursor:pointer">تغيير الكود</button></div>` : ""}
   </div>`;
 }
 
@@ -1151,14 +1150,6 @@ function render() {
   const app = el("app");
   Player.stop();
 
-  const needsCode = (r.view === "test") || (r.view === "lesson" && r.tab === "quiz")
-    || (r.view === "bank" && r.id);
-  if (needsCode && !Codes.has()) {
-    app.innerHTML = viewGate();
-    initGate();
-    return;
-  }
-
   if (r.view === "home") { app.innerHTML = viewHome(); }
   else if (r.view === "unit") { app.innerHTML = viewUnit(r.n); }
   else if (r.view === "test") {
@@ -1200,8 +1191,6 @@ function render() {
    Events (one delegated listener)
    ------------------------------------------------------------ */
 document.addEventListener("click", e => {
-  const rc = e.target.closest && e.target.closest("#resetCode");
-  if (rc) { Codes.clear(); location.hash = "#/"; render(); return; }
   Speech.unlock();
   Sfx.pop && null;
 

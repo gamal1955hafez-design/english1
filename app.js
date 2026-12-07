@@ -85,9 +85,61 @@ const Speech = (() => {
     u.volume = 1;
     if (opt.onend) u.onend = () => opt.onend();
     if (opt.onerror) u.onerror = () => opt.onerror();
-    if (opt.queue !== true) { try { synth.cancel(); } catch (e) {} }
+    if (opt.queue !== true) {
+      /* cancel() and speak() in the same tick loses the utterance in Chrome,
+         so let the engine settle for a moment first */
+      try { synth.cancel(); } catch (e) {}
+      setTimeout(() => { try { synth.speak(u); } catch (e) { if (opt.onend) opt.onend(); } }, 80);
+      return u;
+    }
     try { synth.speak(u); } catch (e) { if (opt.onend) opt.onend(); }
     return u;
+  }
+
+  /* how long this line will probably take to say */
+  function estimate(it) {
+    const words = String(it.t || "").trim().split(/\s+/).filter(Boolean).length;
+    const rate = it.rate || 0.9;
+    return 900 + (words * 340) / rate;
+  }
+
+  /* speak every line in order and call done after the LAST word.
+     A safety timer covers browsers that never fire onend. */
+  function speakList(list, done) {
+    const items = (list || []).filter(x => x && x.t);
+    let i = 0, finished = false, timer = null;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      if (done) done();
+    };
+    if (!synth || !items.length) { setTimeout(finish, 150); return; }
+    const step = () => {
+      if (finished) return;
+      if (i >= items.length) { finish(); return; }
+      const it = items[i++];
+      const u = new SpeechSynthesisUtterance(it.t);
+      const lang = it.lang || "en";
+      const v = pick(lang);
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = lang === "ar" ? "ar-EG" : "en-GB"; }
+      u.rate = it.rate || 0.88;
+      u.pitch = it.pitch || 1;
+      u.volume = 1;
+      let settled = false;
+      const next = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (finished) return;
+        setTimeout(step, it.gap == null ? 200 : it.gap);
+      };
+      u.onend = next;
+      u.onerror = next;
+      timer = setTimeout(next, estimate(it) * 2 + 2600);
+      try { synth.speak(u); } catch (e) { next(); }
+    };
+    step();
   }
 
   function stop() { try { synth && synth.cancel(); } catch (e) {} }
@@ -107,7 +159,9 @@ const Speech = (() => {
     step();
   }
 
-  return { say, seq, stop, unlock, hasVoices: () => !!synth && voices.length > 0 };
+  function busy() { try { return !!synth && (synth.speaking || synth.pending); } catch (e) { return false; } }
+
+  return { say, seq, speakList, stop, unlock, busy, hasVoices: () => !!synth && voices.length > 0 };
 })();
 
 /* ------------------------------------------------------------
@@ -575,7 +629,7 @@ function viewBankGroup(G) {
    Video player
    ------------------------------------------------------------ */
 const Player = {
-  L: null, i: 0, playing: false, timer: null, tick: null, token: 0, started: false,
+  L: null, i: 0, playing: false, speaking: false, timer: null, tick: null, token: 0, started: false,
 
   init(L) {
     this.stop();
@@ -633,46 +687,54 @@ const Player = {
     this.token++;
     const my = this.token;
     clearTimeout(this.timer);
-    Speech.stop();
+    clearInterval(this.tick);
+    const busy = this.speaking || Speech.busy();
+    this.speaking = false;
+    if (busy) Speech.stop();
     this.show(this.i);
 
-    /* narration */
-    const list = (sc.say || []).slice();
-    if (list.length) {
-      /* queue in order, without cancelling each other */
-      let k = 0;
-      const next = () => {
-        if (my !== this.token) return;
-        if (k >= list.length) return;
-        const it = list[k++];
-        Speech.say(it.t, {
-          lang: it.lang || "en", rate: it.rate || 0.88, queue: true,
-          onend: () => setTimeout(next, 260),
-          onerror: () => setTimeout(next, 200)
-        });
-      };
-      next();
-    }
+    const t0 = Date.now();
+    const minHold = Math.max(1200, sc.hold || 0);
+    let done = false;
 
     /* progress bar */
-    const start = Date.now();
     clearInterval(this.tick);
     this.tick = setInterval(() => {
-      const p = Math.min(1, (Date.now() - start) / sc.hold);
+      const p = Math.min(1, (Date.now() - t0) / Math.max(minHold, 1200));
       const prog = el("vprog");
       if (prog) prog.style.width = ((this.i + p) / this.L.video.length * 100) + "%";
     }, 100);
 
-    this.timer = setTimeout(() => {
-      if (my !== this.token) return;
+    const goNext = () => {
+      if (done || my !== this.token) return;
+      done = true;
       clearInterval(this.tick);
-      if (this.i < this.L.video.length - 1) {
-        this.show(this.i + 1);
-        this.playScene();
-      } else {
-        this.finish();
-      }
-    }, sc.hold);
+      const wait = Math.max(0, minHold - (Date.now() - t0));
+      this.timer = setTimeout(() => {
+        if (my !== this.token) return;
+        if (this.i < this.L.video.length - 1) {
+          this.show(this.i + 1);
+          this.playScene();
+        } else {
+          this.finish();
+        }
+      }, wait);
+    };
+
+    const narrate = () => {
+      if (my !== this.token) return;
+      const list = (sc.say || []).slice();
+      if (!list.length) { goNext(); return; }
+      this.speaking = true;
+      Speech.speakList(list, () => {
+        if (my !== this.token) return;
+        this.speaking = false;
+        /* a short breath after the last word, then move on */
+        this.timer = setTimeout(goNext, 420);
+      });
+    };
+
+    if (busy) setTimeout(narrate, 140); else narrate();
   },
 
   finish() {

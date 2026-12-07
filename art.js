@@ -1935,3 +1935,16 @@ ART.shakeHands = ART.shakeHands || S(`${DEFS}
   <path d="M74,112 l0,12 M88,116 l0,12 M102,120 l0,12" stroke="${P.ink}" stroke-width="2.2" opacity=".45"/>
   <path d="M46,84 l0,26 M158,84 l0,26" stroke="${P.ink}" stroke-width="2.4" opacity=".3"/>
 `);
+
+/* ---------- assessment icon: a marked answer sheet, reads at 44px ---------- */
+ART.assess = S(`${DEFS}<rect x="0" y="0" width="200" height="200" fill="#F3F7FF"/>
+  <rect x="48" y="30" width="104" height="140" rx="10" fill="${P.white}" stroke="${P.ink}" stroke-width="3.4"/>
+  <g stroke="${P.ink}" stroke-width="3" stroke-linecap="round" opacity=".5">
+    <path d="M64,66 h34"/><path d="M64,92 h34"/><path d="M64,118 h26"/>
+  </g>
+  <g stroke="${P.greenD}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M106,66 l8,9 l16,-20"/><path d="M106,92 l8,9 l16,-20"/>
+  </g>
+  <circle cx="146" cy="140" r="26" fill="${P.sun}" stroke="${P.ink}" stroke-width="3.2"/>
+  <path d="M146,124 l5,11 l12,1 l-9,9 l2,12 l-10,-6 l-10,6 l2,-12 l-9,-9 l12,-1 z" fill="${P.white}" stroke="${P.ink}" stroke-width="2"/>
+`);

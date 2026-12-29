@@ -318,3 +318,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 /* inline star row (SVG) */
 .kicker svg{display:inline-block;vertical-align:-2px}
 .result .stars{display:flex;justify-content:center;gap:3px;font-size:0;letter-spacing:0}
+
+
+/* shown only when the browser has no speech engine at all */
+.audio-note{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#FFF3CD;
+  border:2.5px solid var(--ink);border-radius:16px;padding:10px 14px;text-align:center;
+  font:800 14px/1.7 "Baloo Bhaijaan 2",system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12)}

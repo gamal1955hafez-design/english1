@@ -37,16 +37,47 @@ const IC = {
 /* ------------------------------------------------------------
    Speech — the browser speaks; nothing is downloaded
    ------------------------------------------------------------ */
+/* ------------------------------------------------------------
+   Clips — recorded pronunciations, played from the tap itself.
+   Works in every browser, including the in-app browsers where the
+   built-in voice is missing. Anything not recorded falls back to it.
+   ------------------------------------------------------------ */
+const Clips = (() => {
+  const map = (typeof window !== "undefined" && window.AUDIO_MAP) || {};
+  const cache = {};
+  let cur = null;
+  function play(text, opt = {}) {
+    const src = map[text];
+    if (!src) return false;
+    try {
+      if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
+      let a = cache[src];
+      if (!a) { a = new Audio(src); a.preload = "auto"; cache[src] = a; }
+      a.onended = () => { if (opt.onend) opt.onend(); };
+      a.onerror = () => { if (opt.onerror) opt.onerror(); };
+      try { a.currentTime = 0; } catch (e) {}
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(() => { if (opt.onerror) opt.onerror(); });
+      cur = a;
+      return true;
+    } catch (e) { return false; }
+  }
+  function stop() { if (cur) { try { cur.pause(); } catch (e) {} cur = null; } }
+  return { play, stop, has: t => !!map[t], size: Object.keys(map).length };
+})();
+
 const Speech = (() => {
   const synth = window.speechSynthesis || null;
   let voices = [];
-  let unlocked = false;
 
   function load() { try { voices = synth ? synth.getVoices() : []; } catch (e) { voices = []; } }
+  /* iPhone pauses the speech engine when the page is hidden: wake it again */
+  function wake() { try { if (synth && synth.paused) synth.resume(); } catch (e) {} }
   if (synth) {
     load();
     if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", load);
     else synth.onvoiceschanged = load;
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
   }
 
   function norm(l) { return (l || "").toLowerCase().replace("_", "-"); }
@@ -64,17 +95,13 @@ const Speech = (() => {
     return null;
   }
 
-  function unlock() {
-    if (unlocked || !synth) return;
-    unlocked = true;
-    try {
-      const u = new SpeechSynthesisUtterance(" ");
-      u.volume = 0; u.rate = 1;
-      synth.speak(u);
-    } catch (e) { /* ignore */ }
-  }
+  /* iPhone Safari only lets the first utterance start inside a real tap, so the
+     first tap is never spent on a silent utterance: we only wake the engine. */
+  function unlock() { wake(); }
 
   function say(text, opt = {}) {
+    /* a recorded pronunciation starts inside the tap and needs no permission */
+    if (text && Clips.play(text, opt)) return null;
     if (!synth || !text) { if (opt.onend) setTimeout(opt.onend, 300); return null; }
     const u = new SpeechSynthesisUtterance(text);
     const lang = opt.lang || "en";
@@ -85,13 +112,12 @@ const Speech = (() => {
     u.volume = 1;
     if (opt.onend) u.onend = () => opt.onend();
     if (opt.onerror) u.onerror = () => opt.onerror();
-    if (opt.queue !== true) {
-      /* cancel() and speak() in the same tick loses the utterance in Chrome,
-         so let the engine settle for a moment first */
-      try { synth.cancel(); } catch (e) {}
-      setTimeout(() => { try { synth.speak(u); } catch (e) { if (opt.onend) opt.onend(); } }, 80);
-      return u;
-    }
+    /* Speak in the SAME tick as the tap. Any timer here (the old code waited
+       80ms) moves the call out of the tap, and iPhone Safari and the in-app
+       browsers of WhatsApp, Instagram and Facebook then drop it in silence.
+       That is the "no sound" the teacher hears. */
+    try { if (synth.speaking || synth.pending) synth.cancel(); } catch (e) {}
+    wake();
     try { synth.speak(u); } catch (e) { if (opt.onend) opt.onend(); }
     return u;
   }
@@ -137,12 +163,13 @@ const Speech = (() => {
       u.onend = next;
       u.onerror = next;
       timer = setTimeout(next, estimate(it) * 2 + 2600);
+      wake();
       try { synth.speak(u); } catch (e) { next(); }
     };
     step();
   }
 
-  function stop() { try { synth && synth.cancel(); } catch (e) {} }
+  function stop() { Clips.stop(); try { synth && synth.cancel(); } catch (e) {} }
 
   /* speak a list one after another */
   function seq(list, done) {
@@ -161,7 +188,7 @@ const Speech = (() => {
 
   function busy() { try { return !!synth && (synth.speaking || synth.pending); } catch (e) { return false; } }
 
-  return { say, seq, speakList, stop, unlock, busy, hasVoices: () => !!synth && voices.length > 0 };
+  return { say, seq, speakList, stop, unlock, wake, busy, clips: Clips, available: () => !!synth || Clips.size > 0, hasVoices: () => !!synth && voices.length > 0 };
 })();
 
 /* ------------------------------------------------------------
@@ -1227,6 +1254,17 @@ document.addEventListener("click", e => {
 });
 
 document.addEventListener("pointerdown", () => { Speech.unlock(); }, { once: true });
+
+/* If the browser has no speech engine at all (the WhatsApp, Instagram and
+   Facebook in-app browsers often do not), say so instead of staying silent. */
+if (!Speech.available()) {
+  document.addEventListener("DOMContentLoaded", () => {
+    const n = document.createElement("div");
+    n.className = "audio-note";
+    n.textContent = "الصوت غير متاح في هذا المتصفح. افتح الرابط في سفاري أو كروم ليشتغل.";
+    document.body.appendChild(n);
+  });
+}
 
 window.addEventListener("hashchange", render);
 window.addEventListener("DOMContentLoaded", () => {

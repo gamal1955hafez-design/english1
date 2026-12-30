@@ -44,25 +44,69 @@ const IC = {
    ------------------------------------------------------------ */
 const Clips = (() => {
   const map = (typeof window !== "undefined" && window.AUDIO_MAP) || {};
-  const cache = {};
-  let cur = null;
+  let el = null, cur = null;
+
+  /* One <audio> that lives in the page. The in-app browsers on Android and iOS
+     (the ones a link opens inside WhatsApp, Facebook or Instagram) often refuse
+     a detached new Audio(), while an element in the document plays normally. */
+  function player() {
+    if (el && document.contains(el)) return el;
+    el = document.getElementById("clipPlayer");
+    if (!el) {
+      el = document.createElement("audio");
+      el.id = "clipPlayer";
+      el.setAttribute("playsinline", "");
+      el.setAttribute("webkit-playsinline", "");
+      el.setAttribute("preload", "auto");
+      el.style.display = "none";
+      (document.body || document.documentElement).appendChild(el);
+    }
+    return el;
+  }
+
+  /* Last resort when the browser refuses to play: show its own player, so the
+     word can still be heard with one more tap instead of silence. */
+  function showFallback(src) {
+    let box = document.getElementById("clipFallback");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "clipFallback";
+      box.className = "clip-fallback";
+      (document.body || document.documentElement).appendChild(box);
+    }
+    box.innerHTML = '<div class="cf-line">اضغط تشغيل لتسمع الكلمة</div>';
+    const a = document.createElement("audio");
+    a.src = src;
+    a.controls = true;
+    a.autoplay = true;
+    a.setAttribute("playsinline", "");
+    box.appendChild(a);
+    box.classList.add("on");
+    clearTimeout(box._t);
+    box._t = setTimeout(() => box.classList.remove("on"), 12000);
+  }
+
   function play(text, opt = {}) {
     const src = map[text];
     if (!src) return false;
     try {
-      if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
-      let a = cache[src];
-      if (!a) { a = new Audio(src); a.preload = "auto"; cache[src] = a; }
+      const a = player();
       a.onended = () => { if (opt.onend) opt.onend(); };
       a.onerror = () => { if (opt.onerror) opt.onerror(); };
+      a.src = src;
       try { a.currentTime = 0; } catch (e) {}
+      const retry = () => {
+        const p2 = a.play();
+        if (p2 && p2.catch) p2.catch(() => { showFallback(src); if (opt.onerror) opt.onerror(); });
+      };
       const pr = a.play();
-      if (pr && pr.catch) pr.catch(() => { if (opt.onerror) opt.onerror(); });
+      if (pr && pr.catch) pr.catch(() => setTimeout(retry, 60));
       cur = a;
       return true;
     } catch (e) { return false; }
   }
-  function stop() { if (cur) { try { cur.pause(); } catch (e) {} cur = null; } }
+
+  function stop() { if (cur) { try { cur.pause(); } catch (e) {} } }
   return { play, stop, has: t => !!map[t], size: Object.keys(map).length };
 })();
 
@@ -100,8 +144,14 @@ const Speech = (() => {
   function unlock() { wake(); }
 
   function say(text, opt = {}) {
-    /* a recorded pronunciation starts inside the tap and needs no permission */
-    if (text && Clips.play(text, opt)) return null;
+    if (!text) { if (opt.onend) setTimeout(opt.onend, 300); return null; }
+    /* a recorded pronunciation starts inside the tap and needs no permission;
+       if it cannot play, the browser voice takes over instead of silence */
+    if (Clips.play(text, { onend: opt.onend, onerror: () => voice(text, opt) })) return null;
+    return voice(text, opt);
+  }
+
+  function voice(text, opt = {}) {
     if (!synth || !text) { if (opt.onend) setTimeout(opt.onend, 300); return null; }
     const u = new SpeechSynthesisUtterance(text);
     const lang = opt.lang || "en";
@@ -258,7 +308,7 @@ const starRow = (n, sz = 26) => Array.from({length:3},(_,i)=>STAR(i < n ? "#F5B9
 function footer() {
   return `<div class="footer">
     <div class="name">${esc(APP.author)}</div>
-    <div class="sub">${esc(APP.ar)} · ${esc(APP.term)}</div>
+    <div class="sub">${esc(APP.ar)} · ${esc(APP.term)} · <bdi dir="ltr">v3</bdi></div>
     <a class="tel" href="tel:${esc(APP.phone)}" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#3573BE;text-decoration:none">للتواصل: ${esc(APP.phone)}</a>
   </div>`;
 }
